@@ -59,7 +59,7 @@
       : 0;
     const frequency = sampleRate / (period + offset);
     const confidence = 1 - center;
-    if (confidence < 0.25 || frequency < minHz || frequency > maxHz) return null;
+    if (confidence < 0.12 || frequency < minHz || frequency > maxHz) return null;
     return { frequency, confidence };
   }
 
