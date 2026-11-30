@@ -439,7 +439,7 @@
     <nav aria-label="Main navigation">
       <button class="nav-item active" data-view="home"><span>⌂</span> Home</button>
       <button class="nav-item" data-view="studio"><span>◉</span> Practice studio</button>
-      <button class="nav-item" data-view="singing"><span>♫</span> Western note visualiser</button>
+      <button class="nav-item" data-view="singing"><span>♫</span> Pitch &amp; Swara Studio</button>
       <button class="nav-item" data-view="monitor"><span>⌁</span> Live pitch monitor</button>
       <button class="nav-item" data-view="warmups"><span>◷</span> Warm-up sessions</button>
       <button class="nav-item" data-view="exercises"><span>✳</span> Exercise library</button>
@@ -476,7 +476,7 @@
         </div>
         <div class="dance-home-section-head"><div><div class="dance-panel-kicker">02 / EXPLORE YOUR SOUND</div><h2>Your vocal tools</h2></div><span>LISTEN & PRACTISE</span></div>
         <div class="vocal-home-style-grid">
-          <button class="dance-style-card vocal-home-card" data-view="singing" type="button"><span>01</span><h3>Western note visualiser</h3><p>See notes, follow songs and trace the original melody</p><b>Open visualiser →</b></button>
+          <button class="dance-style-card vocal-home-card" data-view="singing" type="button"><span>01</span><h3>Pitch &amp; Swara Studio</h3><p>Explore Western notes, Carnatic swaras and compare both systems</p><b>Open studio →</b></button>
           <button class="dance-style-card vocal-home-card" data-view="monitor" type="button"><span>02</span><h3>Live pitch monitor</h3><p>Watch your pitch as you sing in real time</p><b>Open monitor →</b></button>
           <button class="dance-style-card vocal-home-card" data-view="studio" type="button"><span>03</span><h3>Practice studio</h3><p>Upload a song and work through your vocal takes</p><b>Open studio →</b></button>
         </div>
@@ -516,7 +516,27 @@
       </div>
       <div class="bottom-tip"><span>✧</span><div><b>Small, specific goals add up.</b><span>Try listening for one phrase at a time before you chase a whole-song score.</span></div><button data-view="warmups" class="text-link">Explore warm-ups →</button></div>
     </section>
-    <section class="view" id="view-singing"><div class="page-heading"><div class="eyebrow">WESTERN MUSICAL NOTE VISUALISER</div><h1>See every <em>note.</em></h1><p class="lead">Follow your voice or a song on a live Western pitch grid, then compare takes in the same view.</p></div><article class="card sargam-player western-visualiser">
+    <section class="view" id="view-singing"><div class="page-heading"><div class="eyebrow">WESTERN + CARNATIC PITCH TRAINING</div><h1>See every <em>note.</em></h1><p class="lead">Follow your voice, explore Carnatic swaras, and compare both note systems using your chosen Sa.</p></div><article class="card sargam-player western-visualiser">
+<div class="pitch-language-tools">
+<div class="pitch-language-heading"><strong>NOTE SYSTEM</strong><span>Switch at any time</span></div>
+<div class="pitch-language-switch" role="group" aria-label="Pitch display system">
+<button type="button" class="active" data-pitch-language="western" aria-pressed="true">Western</button>
+<button type="button" data-pitch-language="carnatic" aria-pressed="false">Carnatic</button>
+<button type="button" data-pitch-language="compare" aria-pressed="false">Compare</button>
+</div>
+<div class="carnatic-sa-tools">
+<label for="carnatic-sa">YOUR SA (TONIC)</label>
+<select id="carnatic-sa" aria-label="Choose Carnatic tonic Sa">
+<option value="0">C</option><option value="1">C♯ / D♭</option><option value="2">D</option><option value="3">D♯ / E♭</option><option value="4">E</option><option value="5">F</option><option value="6">F♯ / G♭</option><option value="7">G</option><option value="8">G♯ / A♭</option><option value="9">A</option><option value="10">A♯ / B♭</option><option value="11">B</option>
+</select>
+<button type="button" class="button secondary" id="carnatic-auto-sa">Suggest Sa from singing</button>
+<span id="carnatic-sa-status" aria-live="polite">Choose the tonic that feels like home.</span>
+</div>
+<div class="pitch-compare-readout" id="pitch-compare-readout" hidden>
+<div><small>WESTERN NOTE</small><strong id="pitch-western-value">—</strong></div>
+<div><small>CARNATIC SWARA</small><strong id="pitch-carnatic-value">—</strong></div>
+</div>
+</div>
       <div class="visualiser-modes" role="tablist" aria-label="Visualiser mode"><button type="button" class="active" data-sargam-mode="live" role="tab" aria-selected="true">Live singing</button><button type="button" data-sargam-mode="song" role="tab" aria-selected="false">Song playback</button><button type="button" data-sargam-mode="compare" role="tab" aria-selected="false">Trace original</button></div>
       <div class="sargam-toolbar"><div class="sargam-select"><label for="western-key">KEY HIGHLIGHT</label><select id="western-key"></select></div><div class="sargam-select"><label for="western-spelling">NOTE SPELLING</label><select id="western-spelling"><option value="sharp">Sharps · C#</option><option value="flat">Flats · Db</option></select></div><div class="sargam-select"><label for="sargam-speed">PLAYBACK SPEED</label><select id="sargam-speed"><option value="0.25">¼× Slow</option><option value="0.5">½×</option><option value="0.75" selected>¾×</option><option value="1">Normal</option></select></div><button class="button primary" id="sargam-play">▶ Play song</button><button class="button secondary" id="sargam-stop">Ⅱ Pause</button><button class="button secondary" id="sargam-mic">Start live mic</button><label class="button secondary visualiser-upload" for="visualiser-file">↑ Upload song<input id="visualiser-file" type="file" accept="audio/*"></label></div>
       <div class="recording-controls western-recording-controls"><button class="button record-button" id="western-record" disabled>● REC</button><button class="button secondary" id="western-record-stop" disabled>■ STOP</button><button class="button secondary" id="western-record-pause" disabled>Ⅱ Pause</button><span class="recording-clock" id="western-record-clock">00:00</span><span class="recording-live-indicator" id="western-record-indicator" hidden>● REC</span><label class="saved-recording-label">SAVED TAKES <select id="western-saved-takes"><option value="">Choose a saved take</option></select></label><button class="button secondary" id="western-save-local" disabled>Save locally</button><span id="western-record-status" aria-live="polite">Start live mic to record a take.</span></div><div class="recording-review" id="western-take-review" hidden><strong>Recorded pitch take</strong><canvas class="recording-chart" id="western-recording-chart" aria-label="Recorded Western pitch contour; click to seek"></canvas><audio id="western-record-audio" controls></audio><div class="recording-review-status" id="western-review-status" aria-live="polite"></div></div>      <div class="visualiser-section"><label>SECTION <input id="visualiser-start" type="number" min="0" step="0.5" value="0" aria-label="Section start in seconds"> to <input id="visualiser-end" type="number" min="0" step="0.5" placeholder="end" aria-label="Section end in seconds"> sec</label><button class="button secondary" id="visualiser-loop">↻ Replay section</button><span id="visualiser-status">Choose Live singing, load a song, or analyze a take in Practice Studio.</span></div>
