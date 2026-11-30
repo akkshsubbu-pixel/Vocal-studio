@@ -15,7 +15,7 @@
       const centered = samples[i] - mean;
       power += centered * centered;
     }
-    if (Math.sqrt(power / n) < 0.000001) return null;
+    if (Math.sqrt(power / n) < 0.00000001) return null;
 
     const difference = new Float32Array(maxLag + 1);
     const normalized = new Float32Array(maxLag + 1);
