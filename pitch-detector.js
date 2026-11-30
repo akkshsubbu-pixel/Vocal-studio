@@ -15,7 +15,7 @@
       const centered = samples[i] - mean;
       power += centered * centered;
     }
-    if (Math.sqrt(power / n) < 0.000005) return null;
+    if (Math.sqrt(power / n) < 0.000001) return null;
 
     const difference = new Float32Array(maxLag + 1);
     const normalized = new Float32Array(maxLag + 1);
@@ -59,7 +59,7 @@
       : 0;
     const frequency = sampleRate / (period + offset);
     const confidence = 1 - center;
-    if (confidence < 0.12 || frequency < minHz || frequency > maxHz) return null;
+    if (confidence < 0.08 || frequency < minHz || frequency > maxHz) return null;
     return { frequency, confidence };
   }
 
