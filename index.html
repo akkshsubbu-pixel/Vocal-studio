@@ -78,18 +78,16 @@
   </script>
   <style>#view-monitor{display:none!important}</style>
 <style>
-#creative-space-switcher{display:none;position:fixed;z-index:10060;top:14px;right:18px;align-items:center;gap:5px;padding:6px;background:rgba(28,12,23,.88);border:1px solid rgba(255,255,255,.16);border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.18);backdrop-filter:blur(16px)}
-#creative-space-switcher .space-switch-label{padding:0 8px;color:#f3dce6;font:700 9px/1 Nunito,sans-serif;letter-spacing:1.2px}
-#creative-space-switcher button{border:0;border-radius:999px;padding:9px 14px;background:transparent;color:#f8eaf0;font:700 12px Nunito,sans-serif;cursor:pointer;transition:background .18s,transform .18s}
-#creative-space-switcher button:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}
-#creative-space-switcher button[aria-current="page"]{background:#f6dce7;color:#351323}
-body.dance-mode #creative-space-switcher{background:rgba(15,28,24,.9)}
-body.dance-mode #creative-space-switcher button[aria-current="page"]{background:#dcebe1;color:#19352b}
-body.rap-mode #creative-space-switcher{background:rgba(36,10,27,.92)}
-body.rap-mode #creative-space-switcher button[aria-current="page"]{background:#f2d5e4;color:#40172e}
-body.space-entered #creative-space-switcher{display:flex}
-@media(max-width:600px){#creative-space-switcher{top:auto;bottom:12px;right:50%;transform:translateX(50%);max-width:calc(100vw - 20px);gap:2px;padding:5px}#creative-space-switcher .space-switch-label{display:none}#creative-space-switcher button{padding:10px 13px;font-size:11px}}
-</style>
+#creative-space-switcher{display:none;position:fixed;z-index:10060;top:14px;right:18px;align-items:center;gap:3px;padding:5px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.22);border-radius:999px;box-shadow:none;backdrop-filter:blur(12px)}
+ #creative-space-switcher .space-switch-label{padding:0 8px;color:inherit;opacity:.72;font:700 9px/1 Nunito,sans-serif;letter-spacing:1px}
+ #creative-space-switcher button{border:1px solid transparent;border-radius:999px;padding:8px 12px;background:transparent;color:inherit;font:700 12px Nunito,sans-serif;cursor:pointer;transition:background .18s,border-color .18s}
+ #creative-space-switcher button:hover{border-color:currentColor;background:rgba(255,255,255,.08)}
+ #creative-space-switcher button[aria-current="page"]{border-color:#ffffff35;background:#ffffff16;color:inherit}
+ body.dance-mode #creative-space-switcher{background:rgba(15,28,24,.24);border-color:#ffffff45;color:#f4fff8}
+ body.rap-mode #creative-space-switcher{background:rgba(36,10,27,.22);border-color:#ffffff45;color:#fff5fa}
+ body.space-entered #creative-space-switcher{display:flex}
+ @media(max-width:600px){#creative-space-switcher{top:auto;bottom:12px;right:50%;transform:translateX(50%);max-width:calc(100vw - 20px);gap:1px;padding:4px}#creative-space-switcher .space-switch-label{display:none}#creative-space-switcher button{padding:9px 12px;font-size:11px}}
+ </style>
 </head>
 <body class="entry-pending">
   <div id="launch-splash" class="launch-splash" role="status" aria-label="Welcome to Vocal Studio">
