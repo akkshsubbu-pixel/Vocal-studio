@@ -92,7 +92,9 @@
       else splash.addEventListener('splash-image-ready', startSplashTimer, {once:true});
     });
   </script>
-  <style>#view-monitor{display:none!important}</style>
+  <style>#view-monitor{display:none!important}
+.splash-custom-colour{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:10px;margin:10px 0 18px;padding:12px 14px;border:1px solid #ffffff30;border-radius:14px;background:#ffffff0a;color:#fff;font:800 11px Nunito,sans-serif}.splash-custom-colour input{width:52px;height:42px;padding:3px;border:1px solid #ffffff55;border-radius:10px;background:transparent;cursor:pointer}.splash-custom-colour span{grid-column:2;color:#d5c7d2;font:500 10px Nunito,sans-serif}
+</style>
 <style>
 #creative-space-switcher{display:none;position:fixed;z-index:10060;top:14px;right:18px;align-items:center;gap:3px;padding:5px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.22);border-radius:999px;box-shadow:none;backdrop-filter:blur(12px)}
  #creative-space-switcher .space-switch-label{padding:0 8px;color:inherit;opacity:.72;font:700 9px/1 Nunito,sans-serif;letter-spacing:1px}
@@ -224,6 +226,7 @@
       <label class="splash-upload-picture">Choose from your device gallery <input id="splash-picture-upload" type="file" accept="image/*"><img id="splash-picture-preview" alt="Your uploaded picture preview" hidden></label>
       <label class="splash-upload-picture" style="display:block">Or paste a picture here<textarea id="splash-picture-paste" rows="2" placeholder="Click here and press Ctrl+V / Cmd+V to paste an image, or paste an image URL…"></textarea></label>
       <div class="splash-quiz-question">3. Choose your colour palette</div>
+      <label class="splash-custom-colour" for="splash-custom-colour">Or pick any colour in the full spectrum <input id="splash-custom-colour" type="color" value="#e33762"><span>Drag through warm, cool and every shade between.</span></label>
       <div class="splash-palette-options" id="splash-palette-options">
         <button type="button" data-palette="cherry" aria-pressed="false"><span class="splash-palette-swatch"></span>Cherry</button>
         <button type="button" data-palette="ruby" aria-pressed="false"><span class="splash-palette-swatch"></span>Ruby</button>
@@ -1310,8 +1313,8 @@
   modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
   document.querySelectorAll('#splash-vibe-options button').forEach(b=>b.addEventListener('click',()=>{vibe=b.dataset.vibe;mark('#splash-vibe-options button','data-vibe',vibe);suggest();}));
   document.querySelectorAll('#splash-palette-options button').forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.palette;mark('#splash-palette-options button','data-palette',chosen);result.textContent='Selected: '+chosen.charAt(0).toUpperCase()+chosen.slice(1)+'.';}));
-  document.getElementById('splash-save').addEventListener('click',()=>{if(!chosen)chosen='cherry';localStorage.setItem(savedKey,chosen);if(customPicture){localStorage.setItem(customPictureKey,customPicture);localStorage.removeItem(pictureKey);}else if(selectedPicture){localStorage.setItem(pictureKey,selectedPicture);localStorage.removeItem(customPictureKey);}apply(chosen);result.textContent='Your splash is saved!';modal.classList.remove('open');});
-  document.getElementById('splash-reset').addEventListener('click',()=>{localStorage.removeItem(savedKey);localStorage.removeItem(pictureKey);localStorage.removeItem(customPictureKey);chosen='';result.textContent='Rotating colours are back on.';modal.classList.remove('open');location.reload();});
+  document.getElementById('splash-save').addEventListener('click',()=>{if(!chosen)chosen='cherry';localStorage.setItem(savedKey,chosen);if(customPicture){localStorage.setItem(customPictureKey,customPicture);localStorage.removeItem(pictureKey);}else if(selectedPicture){localStorage.setItem(pictureKey,selectedPicture);localStorage.removeItem(customPictureKey);}apply(chosen);if(customColourInput.value && customColourInput.value!=='#e33762'){localStorage.setItem(customColourKey,customColourInput.value);applyCustomColour(customColourInput.value);}else{localStorage.removeItem(customColourKey);}result.textContent='Your splash is saved!';modal.classList.remove('open');});
+  document.getElementById('splash-reset').addEventListener('click',()=>{localStorage.removeItem(savedKey);localStorage.removeItem(pictureKey);localStorage.removeItem(customPictureKey);localStorage.removeItem(customColourKey);chosen='';result.textContent='Rotating colours are back on.';modal.classList.remove('open');location.reload();});
   if(chosen)apply(chosen);
   markPicture();
 })();
