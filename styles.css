@@ -192,3 +192,11 @@
 .guided-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
 .guided-step-note{margin:12px 0 0;text-align:center;color:#c4cbd5;font:10px/1.6 Nunito,Arial,sans-serif}
 @media(max-width:600px){.interactive-exercise-player{padding:15px}.guided-visual{min-height:170px}.interactive-player-top{flex-direction:column}}
+
+/* Guided lip-trill scale pattern */
+.lip-trill-pattern-wrap{margin:18px 0 20px;padding:17px 14px;border:1px solid rgba(238,151,190,.28);border-radius:18px;background:rgba(238,151,190,.08);text-align:center}
+.lip-trill-pattern{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.4vw,11px);flex-wrap:wrap;margin:13px 0 9px}
+.lip-trill-step{display:grid;place-items:center;width:clamp(30px,5vw,42px);height:clamp(30px,5vw,42px);border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--h-text,#fff);font:700 17px Fredoka,Nunito,sans-serif}
+.lip-trill-step.peak{background:linear-gradient(135deg,#f49abb,#b69be9);border-color:transparent;color:#34243b;transform:translateY(-5px)}
+.lip-trill-caption{margin:6px 0 0!important;font-size:12px!important;opacity:.85}
+.lip-trill-caption span{padding:0 5px;color:#f49abb}
