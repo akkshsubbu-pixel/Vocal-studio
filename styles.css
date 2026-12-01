@@ -123,3 +123,11 @@
 
 /* Keep the 15-minute routine visually inside the breathing practice studio. */
 .breathing-lab>#session-panel{margin:18px 0 0;padding:20px 0 0;background:transparent;border:0;border-top:1px solid rgba(210,235,222,.22);border-radius:0;box-shadow:none}
+
+/* Restore readable contrast inside the light breathing exercise cards. */
+.breathing-exercise-card{background:#fcfbf9!important;color:#263a32!important}
+.breathing-exercise-card h3{color:#263a32!important;font-weight:600!important}
+.breathing-exercise-card p{color:#58645d!important}
+.breathing-exercise-card .breathing-number{color:#d94f82!important}
+.breathing-exercise-card .breathing-time{color:#966078!important}
+.breathing-exercise-card .breathing-card-progress{color:#68756d!important}
