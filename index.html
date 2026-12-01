@@ -78,7 +78,7 @@
   </script>
   <style>#view-monitor{display:none!important}</style>
 <style>
-#creative-space-switcher{position:fixed;z-index:10050;top:14px;right:18px;display:flex;align-items:center;gap:5px;padding:6px;background:rgba(28,12,23,.88);border:1px solid rgba(255,255,255,.16);border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.18);backdrop-filter:blur(16px)}
+#creative-space-switcher{display:none;position:fixed;z-index:10050;top:14px;right:18px;display:flex;align-items:center;gap:5px;padding:6px;background:rgba(28,12,23,.88);border:1px solid rgba(255,255,255,.16);border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.18);backdrop-filter:blur(16px)}
 #creative-space-switcher .space-switch-label{padding:0 8px;color:#f3dce6;font:700 9px/1 Nunito,sans-serif;letter-spacing:1.2px}
 #creative-space-switcher button{border:0;border-radius:999px;padding:9px 14px;background:transparent;color:#f8eaf0;font:700 12px Nunito,sans-serif;cursor:pointer;transition:background .18s,transform .18s}
 #creative-space-switcher button:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}
@@ -87,6 +87,7 @@ body.dance-mode #creative-space-switcher{background:rgba(15,28,24,.9)}
 body.dance-mode #creative-space-switcher button[aria-current="page"]{background:#dcebe1;color:#19352b}
 body.rap-mode #creative-space-switcher{background:rgba(36,10,27,.92)}
 body.rap-mode #creative-space-switcher button[aria-current="page"]{background:#f2d5e4;color:#40172e}
+body.space-entered #creative-space-switcher{display:flex}
 @media(max-width:600px){#creative-space-switcher{top:auto;bottom:12px;right:50%;transform:translateX(50%);max-width:calc(100vw - 20px);gap:2px;padding:5px}#creative-space-switcher .space-switch-label{display:none}#creative-space-switcher button{padding:10px 13px;font-size:11px}}
 </style>
 </head>
@@ -144,7 +145,7 @@ body.rap-mode #creative-space-switcher button[aria-current="page"]{background:#f
           <span class="entry-choice-icon" aria-hidden="true">♬</span>
           <span class="entry-choice-title">Rap</span>
           <span class="entry-choice-subtitle">Your flow studio</span>
-          <span class="entry-choice-coming">COMING SOON</span>
+          <span class="entry-choice-arrow" aria-hidden="true">→</span>
         </button>
 
       </div>
@@ -1013,6 +1014,8 @@ body.rap-mode #creative-space-switcher button[aria-current="page"]{background:#f
         gate.hidden = true;
         rapView.hidden = false;
         document.body.classList.remove('entry-pending', 'entry-selecting', 'dance-mode');
+        document.body.classList.add('rap-mode', 'space-entered');
+        setSpaceActive('rap');
       });
       rapBack.addEventListener('click', event => {
         event.preventDefault();
@@ -1026,15 +1029,18 @@ body.rap-mode #creative-space-switcher button[aria-current="page"]{background:#f
           sessionStorage.setItem('vocal-studio-entered', '1');
           sessionStorage.setItem('vocal-studio-last-view', 'home');
         } catch (_) {}
-        document.body.classList.remove('entry-pending', 'entry-selecting', 'dance-mode');
+        document.body.classList.remove('entry-pending', 'entry-selecting', 'dance-mode', 'rap-mode');
+        document.body.classList.add('space-entered');
         gate.hidden = true;
+        setSpaceActive('vocal');
       };
       const enterDance = event => {
         event.preventDefault();
         event.stopImmediatePropagation();
         gate.hidden = true;
-        document.body.classList.remove('entry-pending', 'entry-selecting');
-        document.body.classList.add('dance-mode');
+        document.body.classList.remove('entry-pending', 'entry-selecting', 'rap-mode');
+        document.body.classList.add('dance-mode', 'space-entered');
+        setSpaceActive('dance');
         const views = {
           'dance-home': false,
           'dance-studio': true,
@@ -1077,6 +1083,7 @@ body.rap-mode #creative-space-switcher button[aria-current="page"]{background:#f
         gate.hidden = true;
         rapView.hidden = true;
         document.body.classList.remove('entry-pending','entry-selecting','dance-mode','rap-mode');
+        document.body.classList.add('space-entered');
         if (space === 'dance') {
           document.body.classList.add('dance-mode');
           const views = {'dance-home':false,'dance-studio':true,'dance-warmup':true,'dance-movement':true,'dance-rhythm':true,'dance-live-line':true,'dance-progress':true};
