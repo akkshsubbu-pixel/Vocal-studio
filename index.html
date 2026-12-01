@@ -34,7 +34,14 @@
         {src:'assets/codex-clipboard-7fd6c7ad-e4f7-45a2-abb3-2d9da92cec83.png',palette:'lime'},
         {src:'assets/codex-clipboard-c7483282-739a-4528-b9ad-52abd57ad8ca.png',palette:'emerald'},
         {src:'assets/codex-clipboard-beea72a6-d93d-424c-9744-a075a17f98bc.png',palette:'teal'},
-        {src:'assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png',palette:'blue'}
+        {src:'assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png',palette:'blue'},
+        {src:'assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png',palette:'lavender'},
+        {src:'assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png',palette:'purple'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'pink'},
+        {src:'assets/codex-clipboard-8e059a81-afec-442c-a6ec-efaf803a1f29.png',palette:'coral'},
+        {src:'assets/codex-clipboard-8e059a81-afec-442c-a6ec-efaf803a1f29.png',palette:'orange'},
+        {src:'assets/codex-clipboard-c7483282-739a-4528-b9ad-52abd57ad8ca.png',palette:'mint'},
+        {src:'assets/codex-clipboard-91cefc0e-5e20-4a43-9c0b-bd6c7dc7937b.png',palette:'silver'}
       ];
       const key = 'vocal-studio-splash-next-index';
       let index = 0;
@@ -53,7 +60,7 @@
       if (savedPicture) selected.src = savedPicture;
       if (customPicture) selected.src = customPicture;
       document.documentElement.dataset.appPalette = selected.palette;
-      const chromeColors = {cherry:'#170810',ruby:'#180b07',gold:'#181104',lime:'#121402',emerald:'#06140d',teal:'#061419',blue:'#07111d'};
+      const chromeColors = {cherry:'#170810',ruby:'#180b07',gold:'#181104',lime:'#121402',emerald:'#06140d',teal:'#061419',blue:'#07111d',lavender:'#130d20',purple:'#15091f',pink:'#1b0916',coral:'#1d0d0b',orange:'#1c1008',mint:'#081811',silver:'#11131a'};
       document.querySelector('meta[name="theme-color"]').content = chromeColors[selected.palette] || chromeColors.cherry;
       window.vocalStudioSplashImage = selected.src;
       document.documentElement.style.setProperty('--splash-art-backdrop', `url("${selected.src}")`);
@@ -127,6 +134,12 @@
   .splash-palette-options button[data-palette=emerald] .splash-palette-swatch{background:linear-gradient(135deg,#8be0a8,#12543b)}
   .splash-palette-options button[data-palette=teal] .splash-palette-swatch{background:linear-gradient(135deg,#83e4e1,#14505b)}
   .splash-palette-options button[data-palette=blue] .splash-palette-swatch{background:linear-gradient(135deg,#91baff,#263c82)}
+  .splash-palette-options button[data-palette=lavender] .splash-palette-swatch{background:linear-gradient(135deg,#e0c7ff,#574078)}
+  .splash-palette-options button[data-palette=purple] .splash-palette-swatch{background:linear-gradient(135deg,#c79bff,#41175f)}
+  .splash-palette-options button[data-palette=pink] .splash-palette-swatch{background:linear-gradient(135deg,#ffb4dc,#8c285e)}
+  .splash-palette-options button[data-palette=coral] .splash-palette-swatch{background:linear-gradient(135deg,#ffc0a9,#9a4034)}
+  .splash-palette-options button[data-palette=orange] .splash-palette-swatch{background:linear-gradient(135deg,#ffd09a,#994a20)}
+  .splash-palette-options button[data-palette=mint] .splash-palette-swatch{background:linear-gradient(135deg,#b6f0d5,#276b56)}
   .splash-customizer-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:24px;flex-wrap:wrap}
   .splash-customizer-actions button{border-radius:999px;padding:11px 18px;font:800 11px Nunito,sans-serif;cursor:pointer}
   #splash-reset{border:1px solid #ffffff35;background:transparent;color:#eee}
@@ -141,6 +154,15 @@
   .splash-upload-picture{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding:12px;border:1px dashed #ffffff45;border-radius:13px;color:#f7edf4;font:700 11px Nunito,sans-serif}
   .splash-upload-picture input{max-width:100%;font:11px Nunito,sans-serif;color:#eee}
   #splash-picture-preview{width:64px;height:48px;object-fit:cover;border-radius:8px;border:1px solid #ffffff40}
+
+  .splash-palette-options button[data-palette=lavender] .splash-palette-swatch{background:linear-gradient(135deg,#e0c7ff,#574078)}
+  .splash-palette-options button[data-palette=purple] .splash-palette-swatch{background:linear-gradient(135deg,#c79bff,#41175f)}
+  .splash-palette-options button[data-palette=pink] .splash-palette-swatch{background:linear-gradient(135deg,#ffb4dc,#8c285e)}
+  .splash-palette-options button[data-palette=coral] .splash-palette-swatch{background:linear-gradient(135deg,#ffc0a9,#9a4034)}
+  .splash-palette-options button[data-palette=orange] .splash-palette-swatch{background:linear-gradient(135deg,#ffd09a,#994a20)}
+  .splash-palette-options button[data-palette=mint] .splash-palette-swatch{background:linear-gradient(135deg,#b6f0d5,#276b56)}
+  .splash-palette-options button[data-palette=silver] .splash-palette-swatch{background:linear-gradient(135deg,#e4e9f2,#536071)}
+  #splash-picture-paste{display:block;width:100%;margin-top:8px;box-sizing:border-box;background:#ffffff12;color:#fff;border:1px solid #ffffff35;border-radius:10px;padding:10px;font:11px/1.5 Nunito,sans-serif}
   @media(max-width:520px){.splash-picture-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style>
@@ -199,7 +221,8 @@
         <button type="button" data-picture="assets/codex-clipboard-beea72a6-d93d-424c-9744-a075a17f98bc.png" aria-pressed="false"><img src="assets/codex-clipboard-beea72a6-d93d-424c-9744-a075a17f98bc.png" alt="">Teal picture</button>
         <button type="button" data-picture="assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png" aria-pressed="false"><img src="assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png" alt="">Blue picture</button>
       </div>
-      <label class="splash-upload-picture">Or upload your own picture <input id="splash-picture-upload" type="file" accept="image/*"><img id="splash-picture-preview" alt="Your uploaded picture preview" hidden></label>
+      <label class="splash-upload-picture">Choose from your device gallery <input id="splash-picture-upload" type="file" accept="image/*"><img id="splash-picture-preview" alt="Your uploaded picture preview" hidden></label>
+      <label class="splash-upload-picture" style="display:block">Or paste a picture here<textarea id="splash-picture-paste" rows="2" placeholder="Click here and press Ctrl+V / Cmd+V to paste an image, or paste an image URL…"></textarea></label>
       <div class="splash-quiz-question">3. Choose your colour palette</div>
       <div class="splash-palette-options" id="splash-palette-options">
         <button type="button" data-palette="cherry" aria-pressed="false"><span class="splash-palette-swatch"></span>Cherry</button>
@@ -209,6 +232,13 @@
         <button type="button" data-palette="emerald" aria-pressed="false"><span class="splash-palette-swatch"></span>Emerald</button>
         <button type="button" data-palette="teal" aria-pressed="false"><span class="splash-palette-swatch"></span>Teal</button>
         <button type="button" data-palette="blue" aria-pressed="false"><span class="splash-palette-swatch"></span>Blue</button>
+        <button type="button" data-palette="lavender" aria-pressed="false"><span class="splash-palette-swatch"></span>Lavender</button>
+        <button type="button" data-palette="purple" aria-pressed="false"><span class="splash-palette-swatch"></span>Purple</button>
+        <button type="button" data-palette="pink" aria-pressed="false"><span class="splash-palette-swatch"></span>Pink</button>
+        <button type="button" data-palette="coral" aria-pressed="false"><span class="splash-palette-swatch"></span>Coral</button>
+        <button type="button" data-palette="orange" aria-pressed="false"><span class="splash-palette-swatch"></span>Orange</button>
+        <button type="button" data-palette="mint" aria-pressed="false"><span class="splash-palette-swatch"></span>Mint</button>
+        <button type="button" data-palette="silver" aria-pressed="false"><span class="splash-palette-swatch"></span>Silver</button>
       </div>
       <div class="splash-quiz-result" id="splash-quiz-result" aria-live="polite">Your current look is ready to customise.</div>
       <div class="splash-customizer-actions"><button type="button" id="splash-reset">Use rotating colours</button><button type="button" id="splash-save">Save my splash</button></div>
@@ -1235,9 +1265,16 @@
     {src:'assets/codex-clipboard-7fd6c7ad-e4f7-45a2-abb3-2d9da92cec83.png',palette:'lime'},
     {src:'assets/codex-clipboard-c7483282-739a-4528-b9ad-52abd57ad8ca.png',palette:'emerald'},
     {src:'assets/codex-clipboard-beea72a6-d93d-424c-9744-a075a17f98bc.png',palette:'teal'},
-    {src:'assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png',palette:'blue'}
+    {src:'assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png',palette:'blue'},
+        {src:'assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png',palette:'lavender'},
+        {src:'assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png',palette:'purple'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'pink'},
+        {src:'assets/codex-clipboard-8e059a81-afec-442c-a6ec-efaf803a1f29.png',palette:'coral'},
+        {src:'assets/codex-clipboard-8e059a81-afec-442c-a6ec-efaf803a1f29.png',palette:'orange'},
+        {src:'assets/codex-clipboard-c7483282-739a-4528-b9ad-52abd57ad8ca.png',palette:'mint'},
+        {src:'assets/codex-clipboard-91cefc0e-5e20-4a43-9c0b-bd6c7dc7937b.png',palette:'silver'}
   ];
-  const paletteColors={cherry:'#170810',ruby:'#180b07',gold:'#181104',lime:'#121402',emerald:'#06140d',teal:'#061419',blue:'#07111d'};
+  const paletteColors={cherry:'#170810',ruby:'#180b07',gold:'#181104',lime:'#121402',emerald:'#06140d',teal:'#061419',blue:'#07111d',lavender:'#130d20',purple:'#15091f',pink:'#1b0916',coral:'#1d0d0b',orange:'#1c1008',mint:'#081811',silver:'#11131a'};
   const savedKey='vocal-studio-splash-choice';
   const pictureKey='vocal-studio-splash-picture';
   const customPictureKey='vocal-studio-splash-custom-picture';
@@ -1265,6 +1302,10 @@
   document.querySelectorAll('[data-open-splash-customizer]').forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');chosen=localStorage.getItem(savedKey)||chosen||'cherry';mark('#splash-palette-options button','data-palette',chosen);markPicture();}));
   document.querySelectorAll('#splash-picture-options button').forEach(b=>b.addEventListener('click',()=>{selectedPicture=b.dataset.picture;customPicture='';markPicture();const art=document.getElementById('splash-art');if(art){art.src=selectedPicture;}result.textContent='Picture selected. Save your splash to keep it.';}));
   document.getElementById('splash-picture-upload').addEventListener('change',event=>{const file=event.target.files&&event.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){result.textContent='Please choose an image file.';return;}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');const scale=Math.min(1,1200/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);customPicture=canvas.toDataURL('image/jpeg',0.82);selectedPicture='';markPicture();document.getElementById('splash-art').src=customPicture;result.textContent='Your picture is ready. Save your splash to keep it.';};img.onerror=()=>{result.textContent='That picture could not be opened. Try another image.';};img.src=reader.result;};reader.readAsDataURL(file);});
+  const pasteBox=document.getElementById('splash-picture-paste');
+  pasteBox.addEventListener('paste',event=>{const items=Array.from(event.clipboardData?.items||[]);const imageItem=items.find(item=>item.type.startsWith('image/'));if(imageItem){event.preventDefault();const file=imageItem.getAsFile();const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');const scale=Math.min(1,1200/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);customPicture=canvas.toDataURL('image/jpeg',0.82);selectedPicture='';markPicture();document.getElementById('splash-art').src=customPicture;result.textContent='Pasted picture ready. Save your splash to keep it.';};img.src=reader.result;};reader.readAsDataURL(file);}});
+  pasteBox.addEventListener('change',()=>{const value=pasteBox.value.trim();if(/^https?:\\/\\//i.test(value)){customPicture=value;selectedPicture='';markPicture();document.getElementById('splash-art').src=value;result.textContent='Image link selected. Save your splash to keep it.';}});
+  pasteBox.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key==='Enter')pasteBox.dispatchEvent(new Event('change'));});
   modal.querySelectorAll('[data-close-splash-customizer]').forEach(b=>b.addEventListener('click',()=>modal.classList.remove('open')));
   modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
   document.querySelectorAll('#splash-vibe-options button').forEach(b=>b.addEventListener('click',()=>{vibe=b.dataset.vibe;mark('#splash-vibe-options button','data-vibe',vibe);suggest();}));
