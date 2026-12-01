@@ -156,7 +156,6 @@
     <div class="rap-home-shell">
       <header class="rap-home-top">
         <div class="rap-home-brand"><span class="rap-brand-mark">♬</span><span>RAP <b>STUDIO</b><small>FIND YOUR FLOW · OWN YOUR SOUND</small></span></div>
-        <button class="rap-back-button" id="rap-back-choices" type="button">← Creative spaces</button>
       </header>
       <section class="rap-hero">
         <div class="rap-hero-copy">
@@ -1006,7 +1005,6 @@
       const back = document.getElementById('dance-back-choices');
       const rap = document.getElementById('enter-rap');
       const rapView = document.getElementById('rap-coming-view');
-      const rapBack = document.getElementById('rap-back-choices');
       rap.addEventListener('click', event => {
         event.preventDefault();
         gate.hidden = true;
@@ -1014,11 +1012,6 @@
         document.body.classList.remove('entry-pending', 'entry-selecting', 'dance-mode');
         document.body.classList.add('rap-mode', 'space-entered');
         setSpaceActive('rap');
-      });
-      rapBack.addEventListener('click', event => {
-        event.preventDefault();
-        rapView.hidden = true;
-        gate.hidden = false;
       });
       const enterVocal = event => {
         event.preventDefault();
