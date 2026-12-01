@@ -42,6 +42,11 @@
         const saved = Number(localStorage.getItem(key));
         if (Number.isInteger(saved) && saved >= 0) index = saved % images.length;
       } catch (_) {}
+      const savedPalette = (() => { try { return localStorage.getItem('vocal-studio-splash-choice'); } catch (_) { return null; } })();
+      if (savedPalette) {
+        const savedIndex = images.findIndex(item => item.palette === savedPalette);
+        if (savedIndex >= 0) index = savedIndex;
+      }
       const selected = images[index];
       document.documentElement.dataset.appPalette = selected.palette;
       const chromeColors = {cherry:'#170810',ruby:'#180b07',gold:'#181104',lime:'#121402',emerald:'#06140d',teal:'#061419',blue:'#07111d'};
