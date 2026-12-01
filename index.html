@@ -221,7 +221,12 @@
       </div>
       <label class="splash-upload-picture">Choose from your device gallery <input id="splash-picture-upload" type="file" accept="image/*"><img id="splash-picture-preview" alt="Your uploaded picture preview" hidden></label>
       <label class="splash-upload-picture" style="display:block">Or paste a picture here<textarea id="splash-picture-paste" rows="2" placeholder="Click here and press Ctrl+V / Cmd+V to paste an image, or paste an image URL…"></textarea></label>
-      <div class="splash-quiz-question">3. Choose your colour palette</div>
+      <div class="splash-quiz-question">3. How should your picture fit the screen?</div>
+      <div class="splash-image-fit" role="group" aria-label="Splash image placement">
+        <label><input type="radio" name="splash-image-fit" value="contain"> <span><strong>Fit screen</strong><small>Show the whole picture without cropping.</small></span></label>
+        <label><input type="radio" name="splash-image-fit" value="cover"> <span><strong>Fill screen</strong><small>Cover the screen; edges may be cropped.</small></span></label>
+      </div>
+      <div class="splash-quiz-question">4. Choose your colour palette</div>
       <label class="splash-custom-colour" for="splash-custom-colour">Or pick any colour in the full spectrum <input id="splash-custom-colour" type="color" value="#e33762"><span>Drag through warm, cool and every shade between.</span></label>
       <div class="splash-palette-options" id="splash-palette-options">
         <button type="button" data-palette="cherry" aria-pressed="false"><span class="splash-palette-swatch"></span>Cherry</button>
@@ -1277,6 +1282,10 @@
   const savedKey='vocal-studio-splash-choice';
   const pictureKey='vocal-studio-splash-picture';
   const customPictureKey='vocal-studio-splash-custom-picture';
+  const imageFitKey='vocal-studio-splash-image-fit';
+  let imageFit=localStorage.getItem(imageFitKey)==='cover'?'cover':'contain';
+  const setImageFit=()=>{const art=document.getElementById('splash-art');if(art)art.style.objectFit=imageFit;document.querySelectorAll('input[name="splash-image-fit"]').forEach(input=>input.checked=input.value===imageFit);};
+  document.querySelectorAll('input[name="splash-image-fit"]').forEach(input=>input.addEventListener('change',()=>{imageFit=input.value;setImageFit();result.textContent=imageFit==='cover'?'Fill screen selected. Some image edges may be cropped.':'Fit screen selected. Your whole image will remain visible.';}));
   const modal=document.getElementById('splash-customizer');
   const result=document.getElementById('splash-quiz-result');
   let chosen=localStorage.getItem(savedKey)||'';
@@ -1309,9 +1318,10 @@
   modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
   document.querySelectorAll('#splash-vibe-options button').forEach(b=>b.addEventListener('click',()=>{vibe=b.dataset.vibe;mark('#splash-vibe-options button','data-vibe',vibe);suggest();}));
   document.querySelectorAll('#splash-palette-options button').forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.palette;mark('#splash-palette-options button','data-palette',chosen);result.textContent='Selected: '+chosen.charAt(0).toUpperCase()+chosen.slice(1)+'.';}));
-  document.getElementById('splash-save').addEventListener('click',()=>{if(!chosen)chosen='cherry';localStorage.setItem(savedKey,chosen);if(customPicture){localStorage.setItem(customPictureKey,customPicture);localStorage.removeItem(pictureKey);}else if(selectedPicture){localStorage.setItem(pictureKey,selectedPicture);localStorage.removeItem(customPictureKey);}apply(chosen);if(customColourInput.value && customColourInput.value!=='#e33762'){localStorage.setItem(customColourKey,customColourInput.value);applyCustomColour(customColourInput.value);}else{localStorage.removeItem(customColourKey);}result.textContent='Your splash is saved!';modal.classList.remove('open');});
-  document.getElementById('splash-reset').addEventListener('click',()=>{localStorage.removeItem(savedKey);localStorage.removeItem(pictureKey);localStorage.removeItem(customPictureKey);localStorage.removeItem(customColourKey);chosen='';result.textContent='Rotating colours are back on.';modal.classList.remove('open');location.reload();});
+  document.getElementById('splash-save').addEventListener('click',()=>{localStorage.setItem(imageFitKey,imageFit);setImageFit();if(!chosen)chosen='cherry';localStorage.setItem(savedKey,chosen);if(customPicture){localStorage.setItem(customPictureKey,customPicture);localStorage.removeItem(pictureKey);}else if(selectedPicture){localStorage.setItem(pictureKey,selectedPicture);localStorage.removeItem(customPictureKey);}apply(chosen);if(customColourInput.value && customColourInput.value!=='#e33762'){localStorage.setItem(customColourKey,customColourInput.value);applyCustomColour(customColourInput.value);}else{localStorage.removeItem(customColourKey);}result.textContent='Your splash is saved!';modal.classList.remove('open');});
+  document.getElementById('splash-reset').addEventListener('click',()=>{localStorage.removeItem(savedKey);localStorage.removeItem(pictureKey);localStorage.removeItem(customPictureKey);localStorage.removeItem(customColourKey);localStorage.removeItem(imageFitKey);imageFit='contain';setImageFit();chosen='';result.textContent='Rotating colours are back on.';modal.classList.remove('open');location.reload();});
   if(chosen)apply(chosen);
+  setImageFit();
   markPicture();
 })();
 </script>
