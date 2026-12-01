@@ -11,3 +11,44 @@ button.vocal-home-card:hover,button.vocal-home-card:focus-visible{transform:tran
 @media(max-width:760px){.vocal-home-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.vocal-home-style-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.vocal-home-card{transition:none!important}}
+
+
+/* Vocal Home — intimate recording-room atmosphere, using the active studio palette. */
+.vocal-home-view .vocal-home-shell{max-width:1180px;padding:4px 0 40px}
+.vocal-home-view .dance-home-header{position:relative;isolation:isolate;min-height:224px;align-items:center;margin:0 0 18px;padding:clamp(26px,4.2vw,50px);overflow:hidden;border:1px solid var(--h-edge-bright);border-radius:27px;background:radial-gradient(ellipse at 78% 24%,var(--h-reflection),transparent 34%),linear-gradient(112deg,var(--h-panel-raised),var(--h-panel) 56%,var(--h-panel-tint));box-shadow:inset 0 1px 0 #ffffff16,0 20px 48px #0002}
+.vocal-home-view .dance-home-header:before{content:"";position:absolute;z-index:-1;right:8%;top:50%;width:min(39vw,390px);height:110px;transform:translateY(-50%);opacity:.32;background:repeating-radial-gradient(ellipse at center,transparent 0 10px,var(--h-edge-bright) 11px 12px,transparent 13px 22px);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);pointer-events:none}
+.vocal-home-view .dance-home-header:after{content:"BREATHE  ·  SING  ·  FEEL";position:absolute;right:30px;bottom:20px;color:var(--h-muted);opacity:.65;font:800 8px var(--sans);letter-spacing:2.8px}
+.vocal-home-view .dance-home-header .entry-gate-kicker{color:var(--h-secondary);font:900 9px var(--sans);letter-spacing:2.6px}
+.vocal-home-view .dance-home-header h1{font:500 clamp(40px,6vw,72px)/.98 var(--serif);letter-spacing:-1.8px;max-width:700px}
+.vocal-home-view .dance-home-header h1 em{color:var(--h-primary-bright);font-style:italic}
+.vocal-home-view .dance-home-header p{max-width:540px;margin-top:16px;font:13px/1.8 var(--sans)}
+.vocal-home-view .dance-home-mark{position:relative;flex:0 0 clamp(96px,13vw,150px);width:clamp(96px,13vw,150px);height:clamp(96px,13vw,150px);border-radius:50%;border:1px solid var(--h-edge-bright);background:radial-gradient(circle at 35% 28%,var(--h-reflection),transparent 60%),linear-gradient(145deg,var(--h-panel-raised),var(--h-panel));font-size:clamp(45px,6vw,70px);box-shadow:0 0 0 10px color-mix(in srgb,var(--h-primary) 6%,transparent),0 18px 44px #0003;text-shadow:0 0 25px var(--h-glow)}
+.vocal-home-view .dance-welcome-panel{position:relative;isolation:isolate;overflow:hidden;margin-bottom:35px;padding:clamp(25px,4vw,40px);border-radius:23px;background:radial-gradient(ellipse at 94% 10%,var(--h-reflection),transparent 36%),linear-gradient(112deg,var(--h-panel-tint),var(--h-panel-raised) 54%,var(--h-panel))}
+.vocal-home-view .dance-welcome-panel:after{content:"♫";position:absolute;z-index:-1;right:35px;top:-25px;color:var(--h-primary);opacity:.08;font:italic 900 clamp(130px,20vw,220px)/1 var(--serif);pointer-events:none}
+.vocal-home-view .dance-welcome-panel>*{position:relative;z-index:1}
+.vocal-home-view .dance-welcome-panel h2{font:500 clamp(28px,4vw,43px)/1.1 var(--serif);letter-spacing:-.6px}
+.vocal-home-view .dance-welcome-panel p{max-width:660px}
+.vocal-home-view .dance-focus-chips span{background:color-mix(in srgb,var(--h-primary) 8%,var(--h-panel));border-color:var(--h-edge-bright);letter-spacing:1.5px}
+.vocal-home-view .dance-home-section-head{margin:39px 0 16px}
+.vocal-home-view .dance-home-section-head h2{font:500 clamp(25px,3.5vw,35px) var(--serif);letter-spacing:-.5px}
+.vocal-home-view .dance-home-section-head>span{background:transparent;border-color:var(--h-edge);font-size:8px}
+.vocal-home-view .dance-home-card,.vocal-home-view .dance-style-card{position:relative;overflow:hidden;border-radius:18px;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.vocal-home-view .dance-home-card:before,.vocal-home-view .dance-style-card:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--h-primary-bright);opacity:0;transition:opacity .2s}
+.vocal-home-view .dance-home-card:hover,.vocal-home-view .dance-style-card:hover{transform:translateY(-4px);border-color:var(--h-edge-bright);box-shadow:0 16px 34px #0003}
+.vocal-home-view .dance-home-card:hover:before,.vocal-home-view .dance-style-card:hover:before{opacity:.85}
+.vocal-home-view .dance-card-icon{border:1px solid var(--h-edge);border-radius:14px;background:color-mix(in srgb,var(--h-primary) 12%,var(--h-panel))}
+.vocal-home-view .dance-home-card h3,.vocal-home-view .dance-style-card h3{font-size:18px}
+.vocal-home-view .dance-style-card{min-height:164px;padding:20px;background:radial-gradient(ellipse at 100% 0%,var(--h-reflection),transparent 55%),linear-gradient(150deg,var(--h-panel-raised),var(--h-panel))}
+.vocal-home-view .dance-style-card>span{display:grid;place-items:center;width:31px;height:31px;margin-bottom:20px;border:1px solid var(--h-edge-bright);border-radius:50%;background:var(--h-panel-tint)}
+.vocal-home-view .dance-style-card>b{letter-spacing:.5px}
+.vocal-home-view .dance-home-footer{margin-top:42px}
+@media(max-width:600px){
+ .vocal-home-view .dance-home-header{min-height:0;padding:25px 20px;border-radius:20px}
+ .vocal-home-view .dance-home-header h1{font-size:clamp(38px,10vw,53px)}
+ .vocal-home-view .dance-home-header:after{right:17px;bottom:14px;font-size:7px}
+ .vocal-home-view .dance-home-mark{flex-basis:66px;width:66px;height:66px;font-size:31px}
+ .vocal-home-view .dance-welcome-panel{border-radius:18px}
+ .vocal-home-view .dance-home-section-head{margin-top:31px}
+}
+@media(hover:none){.vocal-home-view .dance-home-card:hover,.vocal-home-view .dance-style-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.vocal-home-view .dance-home-card,.vocal-home-view .dance-style-card,.vocal-home-view .dance-home-card:before,.vocal-home-view .dance-style-card:before{transition:none!important}}
