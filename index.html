@@ -169,7 +169,8 @@
 </style>
 </head>
 <body class="entry-pending">
-  <div id="launch-splash" class="launch-splash" role="status" aria-label="Welcome to Vocal Studio">\n    <button type="button" class="splash-customize-trigger splash-on-launch" data-open-splash-customizer>✦ Personalize your splash</button>
+  <div id="launch-splash" class="launch-splash" role="status" aria-label="Welcome to Vocal Studio">
+    <button type="button" class="splash-customize-trigger splash-on-launch" data-open-splash-customizer>✦ Personalize your splash</button>
     <img id="splash-art" alt="Fire with Roots: a glowing crown, microphone, musical notes, fire, lotus, peacock feather, and artist goals under a starry sky" fetchpriority="high" decoding="async">
     <span class="splash-sparkle sparkle-one" aria-hidden="true">✦</span><span class="splash-sparkle sparkle-two" aria-hidden="true">✧</span><span class="splash-sparkle sparkle-three" aria-hidden="true">✦</span><span class="splash-sparkle sparkle-four" aria-hidden="true">✧</span><span class="splash-sparkle sparkle-five" aria-hidden="true">✦</span><span class="splash-sparkle sparkle-six" aria-hidden="true">✧</span><span class="splash-sparkle sparkle-seven" aria-hidden="true">✦</span><span class="splash-sparkle sparkle-eight" aria-hidden="true">✧</span><span class="splash-sparkle sparkle-nine" aria-hidden="true">✦</span><span class="splash-sparkle sparkle-ten" aria-hidden="true">✧</span><span class="splash-sparkle sparkle-eleven" aria-hidden="true">✦</span><span class="splash-sparkle sparkle-twelve" aria-hidden="true">✧</span><span class="splash-sparkle sparkle-thirteen" aria-hidden="true">✦</span>
     <span class="splash-sparkle sparkle-extra" aria-hidden="true">⋆</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✧</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✶</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">⋆</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✧</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✦</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">⋆</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✶</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✧</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">⋆</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✦</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✧</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">⋆</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✶</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✧</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✦</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">⋆</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✧</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">✶</span><span class="splash-sparkle sparkle-extra" aria-hidden="true">⋆</span>
@@ -262,7 +263,8 @@
       <div class="splash-customizer-actions"><button type="button" id="splash-reset">Use rotating colours</button><button type="button" id="splash-save">Save my splash</button></div>
     </div>
   </section>
-\n  <section class="entry-gate" id="entry-gate" aria-label="Choose your practice space">
+
+  <section class="entry-gate" id="entry-gate" aria-label="Choose your practice space">
     <div class="entry-gate-inner">
       <div class="entry-gate-kicker">YOUR CREATIVE SPACE</div>
       <h1>Where shall we <em>begin?</em></h1>
@@ -1064,7 +1066,8 @@
       });
       const danceReviewButton=document.getElementById('dance-generate-feedback');
       const danceConsent=document.getElementById('dance-ai-consent');
-      const danceReviewStatus=document.getElementById('dance-ai-status');\n      const danceYoutubeReviewNote=document.createElement('p');danceYoutubeReviewNote.className='dance-ai-status';danceYoutubeReviewNote.textContent='AI frame review is available when the reference is uploaded as a video file. YouTube playback is protected from direct frame capture.';danceYoutubeReviewNote.hidden=true;danceReviewStatus.insertAdjacentElement('afterend',danceYoutubeReviewNote);
+      const danceReviewStatus=document.getElementById('dance-ai-status');
+      const danceYoutubeReviewNote=document.createElement('p');danceYoutubeReviewNote.className='dance-ai-status';danceYoutubeReviewNote.textContent='AI frame review is available when the reference is uploaded as a video file. YouTube playback is protected from direct frame capture.';danceYoutubeReviewNote.hidden=true;danceReviewStatus.insertAdjacentElement('afterend',danceYoutubeReviewNote);
       function updateDanceReviewReady(){
         danceReviewButton.disabled=!(danceReferenceMode==='upload'&&danceRef.src&&danceTake.src&&danceConsent.checked);
         danceYoutubeReviewNote.hidden=danceReferenceMode!=='youtube';
@@ -1372,5 +1375,6 @@
   markPicture();
 })();
 </script>
-\n</body>
+
+</body>
 </html>
