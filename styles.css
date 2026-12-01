@@ -131,3 +131,12 @@
 .breathing-exercise-card .breathing-number{color:#d94f82!important}
 .breathing-exercise-card .breathing-time{color:#966078!important}
 .breathing-exercise-card .breathing-card-progress{color:#68756d!important}
+
+/* High-contrast breathing cards: deep forest text on warm ivory, with rose accents. */
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card{background:#fcfbf9!important;color:#29483d!important}
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card h3,
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card h3 *{color:#29483d!important;-webkit-text-fill-color:#29483d!important;opacity:1!important}
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card p{color:#465b51!important;-webkit-text-fill-color:#465b51!important;opacity:1!important}
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card .breathing-number{color:#c43f78!important;-webkit-text-fill-color:#c43f78!important}
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card .breathing-time{color:#96506e!important;-webkit-text-fill-color:#96506e!important}
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card .breathing-card-progress{color:#52675c!important;-webkit-text-fill-color:#52675c!important}
