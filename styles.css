@@ -125,18 +125,17 @@
 .breathing-lab>#session-panel{margin:18px 0 0;padding:20px 0 0;background:transparent;border:0;border-top:1px solid rgba(210,235,222,.22);border-radius:0;box-shadow:none}
 
 /* Restore readable contrast inside the light breathing exercise cards. */
-.breathing-exercise-card{background:#fcfbf9!important;color:#263a32!important}
-.breathing-exercise-card h3{color:#263a32!important;font-weight:600!important}
-.breathing-exercise-card p{color:#58645d!important}
-.breathing-exercise-card .breathing-number{color:#d94f82!important}
-.breathing-exercise-card .breathing-time{color:#966078!important}
-.breathing-exercise-card .breathing-card-progress{color:#68756d!important}
-
-/* High-contrast breathing cards: deep forest text on warm ivory, with rose accents. */
-.breathing-lab .breathing-exercise-grid .breathing-exercise-card{background:#fcfbf9!important;color:#29483d!important}
+/* Match breathing exercise cards to the surrounding dark studio surface. */
+.breathing-exercise-card,
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card{background:#252b36!important;border:1px solid #3b4554!important;color:#f1edf2!important;box-shadow:0 8px 24px #10141d35!important}
+.breathing-exercise-card h3,
 .breathing-lab .breathing-exercise-grid .breathing-exercise-card h3,
-.breathing-lab .breathing-exercise-grid .breathing-exercise-card h3 *{color:#29483d!important;-webkit-text-fill-color:#29483d!important;opacity:1!important}
-.breathing-lab .breathing-exercise-grid .breathing-exercise-card p{color:#465b51!important;-webkit-text-fill-color:#465b51!important;opacity:1!important}
-.breathing-lab .breathing-exercise-grid .breathing-exercise-card .breathing-number{color:#c43f78!important;-webkit-text-fill-color:#c43f78!important}
-.breathing-lab .breathing-exercise-grid .breathing-exercise-card .breathing-time{color:#96506e!important;-webkit-text-fill-color:#96506e!important}
-.breathing-lab .breathing-exercise-grid .breathing-exercise-card .breathing-card-progress{color:#52675c!important;-webkit-text-fill-color:#52675c!important}
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card h3 *{color:#f4eaf0!important;-webkit-text-fill-color:#f4eaf0!important;font-weight:600!important;opacity:1!important}
+.breathing-exercise-card p,
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card p{color:#c4cbd5!important;-webkit-text-fill-color:#c4cbd5!important;opacity:1!important}
+.breathing-exercise-card .breathing-number,
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card .breathing-number{color:#f17da3!important;-webkit-text-fill-color:#f17da3!important}
+.breathing-exercise-card .breathing-time,
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card .breathing-time{color:#d8a3b8!important;-webkit-text-fill-color:#d8a3b8!important}
+.breathing-exercise-card .breathing-card-progress,
+.breathing-lab .breathing-exercise-grid .breathing-exercise-card .breathing-card-progress{color:#c1cbd5!important;-webkit-text-fill-color:#c1cbd5!important}
