@@ -139,3 +139,38 @@
 .breathing-lab .breathing-exercise-grid .breathing-exercise-card .breathing-time{color:#d8a3b8!important;-webkit-text-fill-color:#d8a3b8!important}
 .breathing-exercise-card .breathing-card-progress,
 .breathing-lab .breathing-exercise-grid .breathing-exercise-card .breathing-card-progress{color:#c1cbd5!important;-webkit-text-fill-color:#c1cbd5!important}
+
+
+/* Guided vocal warm-up: restore readable contrast in the dark studio. */
+#view-warmups .session-panel,
+#view-warmups .warmup-guided-card{
+  background:#252b36!important;
+  border:1px solid #3b4554!important;
+  color:#f1edf2!important;
+  box-shadow:0 10px 28px #10141d30!important;
+}
+#view-warmups .session-panel .session-head h2,
+#view-warmups .warmup-guided-card h3,
+#view-warmups .warmup-guided-card .eyebrow{
+  color:#f7eaf0!important;
+  -webkit-text-fill-color:#f7eaf0!important;
+  opacity:1!important;
+}
+#view-warmups .warmup-guided-card p,
+#view-warmups .session-panel>.lead,
+#view-warmups .session-progress-label{
+  color:#c4cbd5!important;
+  -webkit-text-fill-color:#c4cbd5!important;
+  opacity:1!important;
+}
+#view-warmups .warmup-step-nav{
+  padding-bottom:14px;
+  border-bottom:1px solid #3b4554;
+}
+#view-warmups .warmup-done-toggle{
+  color:#ff9bb8!important;
+  border-top-color:#3b4554!important;
+}
+#view-warmups .warmup-done-toggle input{accent-color:#f17da3!important}
+#view-warmups .session-progress{background:#3b4554!important}
+#view-warmups .session-progress>div{background:#f17da3!important}
