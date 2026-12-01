@@ -174,3 +174,21 @@
 #view-warmups .warmup-done-toggle input{accent-color:#f17da3!important}
 #view-warmups .session-progress{background:#3b4554!important}
 #view-warmups .session-progress>div{background:#f17da3!important}
+
+/* Interactive guided activity player in every exercise detail. */
+.interactive-exercise-player{margin:18px 0;padding:20px;border:1px solid #3b4554;border-radius:18px;background:linear-gradient(145deg,#252b36,#1d2430);color:#f4edf2;box-shadow:0 12px 30px #10141d35}
+.interactive-player-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.interactive-player-top h3{margin:5px 0;font:600 22px Fredoka,Nunito,sans-serif;color:#fff}
+.interactive-player-top p{margin:0;color:#c4cbd5;font:12px/1.6 Nunito,Arial,sans-serif}
+.guided-status{padding:7px 10px;border:1px solid #e88caf66;border-radius:999px;color:#ffacc5;font:800 9px Nunito,Arial,sans-serif;letter-spacing:1px;white-space:nowrap}
+.guided-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:190px;margin:17px 0 12px;padding:18px;text-align:center;border-radius:15px;background:radial-gradient(ellipse at center,#4a3042 0%,#252b36 72%)}
+.guided-orbit{display:grid;place-items:center;width:86px;height:86px;border:1px solid #ef9fbd88;border-radius:50%;background:#ef9fbd18;color:#ffb2ca;font:38px Georgia,serif;box-shadow:0 0 0 9px #ef9fbd0d;transition:transform .7s ease,box-shadow .7s ease}
+.guided-visual.is-active .guided-orbit{transform:scale(1.12);box-shadow:0 0 0 17px #ef9fbd12,0 0 30px #ef9fbd25}
+.guided-visual strong{font:600 19px Fredoka,Nunito,sans-serif;color:#fff}
+.guided-visual small{max-width:500px;color:#c4cbd5;font:11px/1.6 Nunito,Arial,sans-serif}
+.guided-progress{height:7px;overflow:hidden;border-radius:99px;background:#414958}
+#guided-progress-fill{width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#ef8eae,#b69be9);transition:width .25s ease}
+.guided-clock{text-align:center;margin:11px 0 13px;color:#fff;font:600 29px Fredoka,Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.guided-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.guided-step-note{margin:12px 0 0;text-align:center;color:#c4cbd5;font:10px/1.6 Nunito,Arial,sans-serif}
+@media(max-width:600px){.interactive-exercise-player{padding:15px}.guided-visual{min-height:170px}.interactive-player-top{flex-direction:column}}
