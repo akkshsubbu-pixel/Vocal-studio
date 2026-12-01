@@ -120,3 +120,6 @@
 .breathing-result p{margin:6px 0}
 .breathing-result small{color:var(--muted,#8b7480)}
 .breathing-monitor button:disabled{opacity:.7;cursor:default}
+
+/* Keep the 15-minute routine visually inside the breathing practice studio. */
+.breathing-lab>#session-panel{margin:18px 0 0;padding:20px 0 0;background:transparent;border:0;border-top:1px solid rgba(210,235,222,.22);border-radius:0;box-shadow:none}
