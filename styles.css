@@ -209,3 +209,11 @@
 .lip-trill-pattern-card .lip-trill-step{width:27px;height:27px;font-size:13px}
 .lip-trill-pattern-card .lip-trill-step.peak{transform:translateY(-2px)}
 @media(max-width:620px){.lip-trill-pattern-list{grid-template-columns:1fr}}
+
+/* Selectable guided warm-up pattern cards */
+.warmup-pattern-select{display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:7px;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.warmup-pattern-select:hover,.warmup-pattern-select:focus-visible{border-color:rgba(244,154,187,.7);outline:none;transform:translateY(-1px)}
+.warmup-pattern-select.is-selected{border-color:#f49abb;background:rgba(244,154,187,.16);box-shadow:0 0 0 2px rgba(244,154,187,.12)}
+.warmup-pattern-notes{display:block;color:var(--h-text,#fff);font:700 17px Fredoka,Nunito,sans-serif;letter-spacing:.2px;line-height:1.5}
+.warmup-pattern-select .lip-trill-caption{display:block}
+.warmup-pattern-status{min-height:18px;color:#ffb2ca!important}
