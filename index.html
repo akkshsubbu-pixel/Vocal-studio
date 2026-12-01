@@ -1330,6 +1330,9 @@
   const saveImageRatio=()=>{localStorage.setItem(imageRatioKey,imageRatio);localStorage.setItem(customRatioWidthKey,ratioWidth.value||'16');localStorage.setItem(customRatioHeightKey,ratioHeight.value||'9');};
   const modal=document.getElementById('splash-customizer');
   const result=document.getElementById('splash-quiz-result');
+  const customColourInput=document.getElementById('splash-custom-colour');
+  const customColourKey='vocal-studio-splash-custom-colour';
+  const applyCustomColour=colour=>{document.documentElement.style.setProperty('--h-primary',colour);document.documentElement.style.setProperty('--h-primary-bright',colour);document.documentElement.style.setProperty('--h-secondary',colour);document.documentElement.style.setProperty('--h-glow',colour+'3d');};
   let chosen=localStorage.getItem(savedKey)||'';
   let selectedPicture=localStorage.getItem(pictureKey)||'';
   let customPicture=localStorage.getItem(customPictureKey)||'';
@@ -1364,6 +1367,7 @@
   document.getElementById('splash-reset').addEventListener('click',()=>{localStorage.removeItem(savedKey);localStorage.removeItem(pictureKey);localStorage.removeItem(customPictureKey);localStorage.removeItem(customColourKey);localStorage.removeItem(imageFitKey);localStorage.removeItem(imageRatioKey);localStorage.removeItem(customRatioWidthKey);localStorage.removeItem(customRatioHeightKey);imageFit='contain';imageRatio='original';setImageFit();setImageRatio();chosen='';result.textContent='Rotating colours are back on.';modal.classList.remove('open');location.reload();});
   if(chosen)apply(chosen);
   setImageFit();
+  const savedCustomColour=localStorage.getItem(customColourKey);if(savedCustomColour)applyCustomColour(savedCustomColour);
   setImageRatio();
   markPicture();
 })();
