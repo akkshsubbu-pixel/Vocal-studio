@@ -77,6 +77,18 @@
     });
   </script>
   <style>#view-monitor{display:none!important}</style>
+<style>
+#creative-space-switcher{position:fixed;z-index:10050;top:14px;right:18px;display:flex;align-items:center;gap:5px;padding:6px;background:rgba(28,12,23,.88);border:1px solid rgba(255,255,255,.16);border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.18);backdrop-filter:blur(16px)}
+#creative-space-switcher .space-switch-label{padding:0 8px;color:#f3dce6;font:700 9px/1 Nunito,sans-serif;letter-spacing:1.2px}
+#creative-space-switcher button{border:0;border-radius:999px;padding:9px 14px;background:transparent;color:#f8eaf0;font:700 12px Nunito,sans-serif;cursor:pointer;transition:background .18s,transform .18s}
+#creative-space-switcher button:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}
+#creative-space-switcher button[aria-current="page"]{background:#f6dce7;color:#351323}
+body.dance-mode #creative-space-switcher{background:rgba(15,28,24,.9)}
+body.dance-mode #creative-space-switcher button[aria-current="page"]{background:#dcebe1;color:#19352b}
+body.rap-mode #creative-space-switcher{background:rgba(36,10,27,.92)}
+body.rap-mode #creative-space-switcher button[aria-current="page"]{background:#f2d5e4;color:#40172e}
+@media(max-width:600px){#creative-space-switcher{top:auto;bottom:12px;right:50%;transform:translateX(50%);max-width:calc(100vw - 20px);gap:2px;padding:5px}#creative-space-switcher .space-switch-label{display:none}#creative-space-switcher button{padding:10px 13px;font-size:11px}}
+</style>
 </head>
 <body class="entry-pending">
   <div id="launch-splash" class="launch-splash" role="status" aria-label="Welcome to Vocal Studio">
@@ -109,6 +121,7 @@
     })();
   </script>
 
+<nav id="creative-space-switcher" aria-label="Switch creative space"><span class="space-switch-label">YOUR SPACES</span><button type="button" data-space-switch="vocal" aria-current="page">♫ Vocal</button><button type="button" data-space-switch="dance">✧ Dance</button><button type="button" data-space-switch="rap">♬ Rap</button></nav>
   <section class="entry-gate" id="entry-gate" aria-label="Choose your practice space">
     <div class="entry-gate-inner">
       <div class="entry-gate-kicker">YOUR CREATIVE SPACE</div>
@@ -1054,6 +1067,33 @@
       dance?.addEventListener('click', enterDance, true);
       back?.addEventListener('click', returnToChoices, true);
 
+      // Persistent switcher between Vocal, Dance and Rap.
+      const spaceButtons = [...document.querySelectorAll('[data-space-switch]')];
+      const setSpaceActive = space => spaceButtons.forEach(button => {
+        if (space === button.dataset.spaceSwitch) button.setAttribute('aria-current','page');
+        else button.removeAttribute('aria-current');
+      });
+      const switchSpace = space => {
+        gate.hidden = true;
+        rapView.hidden = true;
+        document.body.classList.remove('entry-pending','entry-selecting','dance-mode','rap-mode');
+        if (space === 'dance') {
+          document.body.classList.add('dance-mode');
+          const views = {'dance-home':false,'dance-studio':true,'dance-warmup':true,'dance-movement':true,'dance-rhythm':true,'dance-live-line':true,'dance-progress':true};
+          Object.entries(views).forEach(([id,hidden])=>{const el=document.getElementById(id);if(el)el.hidden=hidden;});
+          document.querySelectorAll('[data-dance-view]').forEach(btn=>btn.classList.toggle('active',btn.dataset.danceView==='home'));
+          const crumb=document.getElementById('dance-crumb');if(crumb)crumb.textContent='DANCE HOME';
+        } else if (space === 'rap') {
+          document.body.classList.add('rap-mode');
+          rapView.hidden = false;
+        } else {
+          try { sessionStorage.setItem('vocal-studio-entered','1'); sessionStorage.setItem('vocal-studio-last-view','home'); } catch (_) {}
+          document.querySelector('[data-view="home"]')?.click();
+        }
+        setSpaceActive(space);
+        window.scrollTo({top:0,behavior:'smooth'});
+      };
+      spaceButtons.forEach(button=>button.addEventListener('click',()=>switchSpace(button.dataset.spaceSwitch)));
       // Reliable Dance section navigation, even if another practice widget fails to initialise.
       const danceViews = {
         home: ['dance-home', 'DANCE HOME'],
