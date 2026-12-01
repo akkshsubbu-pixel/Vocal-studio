@@ -230,3 +230,7 @@
 .warmup-roll-wrap{width:100%;overflow:hidden;border:1px solid rgba(150,140,170,.18);border-radius:16px;background:#fff;margin:14px 0 10px;box-shadow:0 8px 24px rgba(30,20,45,.06)}
 #warmup-pitch-roll{display:block;width:100%;height:360px;background:#fff}
 .warmup-roll-hint{font-size:.78rem;line-height:1.45;color:var(--muted,#8b8492);padding:0 3px 4px}
+
+.warmup-breath-monitor{margin:16px 0;padding:16px;border:1px solid rgba(150,140,170,.2);border-radius:16px;background:rgba(255,255,255,.75)}
+.warmup-breath-track{height:14px;border-radius:999px;background:#eeeaf2;overflow:hidden;margin:14px 0}
+#warmup-breath-level{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#63dfb1,#d9ed78,#ef8aa8);transition:width .08s linear}
