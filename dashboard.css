@@ -1,0 +1,36 @@
+/* Shared progress dashboards for Vocal, Dance and Rap. */
+.space-dashboard{position:relative;isolation:isolate;overflow:hidden;margin:30px 0 38px;padding:clamp(20px,3.2vw,30px);border:1px solid var(--h-edge-bright,rgba(255,255,255,.15));border-radius:22px;background:radial-gradient(ellipse at 100% 0%,var(--h-reflection,rgba(255,255,255,.08)),transparent 42%),linear-gradient(135deg,var(--h-panel-raised,#21131d),var(--h-panel,#140d16));color:var(--h-text,#fff);box-shadow:0 18px 42px #0002}
+.space-dashboard:after{content:"";position:absolute;z-index:-1;right:-50px;bottom:-90px;width:240px;height:240px;border:1px solid var(--h-edge,rgba(255,255,255,.1));border-radius:50%;box-shadow:0 0 0 22px color-mix(in srgb,var(--h-primary,#d34c7b) 5%,transparent),0 0 0 48px color-mix(in srgb,var(--h-primary,#d34c7b) 4%,transparent);pointer-events:none}
+.space-dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.space-dashboard-kicker{color:var(--h-secondary,#f1a6c2);font:900 9px Nunito,Arial,sans-serif;letter-spacing:2px}
+.space-dashboard-heading h2{margin:7px 0 5px;color:var(--h-text,#fff);font:600 clamp(25px,3vw,34px)/1.1 Fredoka,Nunito,sans-serif}
+.space-dashboard-heading p{margin:0;color:var(--h-muted,#c6b5bf);font:12px/1.6 Nunito,Arial,sans-serif}
+.space-dashboard-mark{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;border:1px solid var(--h-edge-bright,rgba(255,255,255,.2));border-radius:18px;background:var(--h-panel-tint,rgba(255,255,255,.06));color:var(--h-primary-bright,#f5a2c2);font:30px Fredoka,sans-serif}
+.space-dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.space-dashboard-stats article{min-width:0;padding:16px 15px;border:1px solid var(--h-edge,rgba(255,255,255,.12));border-radius:15px;background:color-mix(in srgb,var(--h-panel,#140d16) 78%,transparent)}
+.space-dashboard-stats article>span{display:block;color:var(--h-muted,#c6b5bf);font:900 8px Nunito,Arial,sans-serif;letter-spacing:1.3px}
+.space-dashboard-stats strong{display:block;margin:8px 0 3px;color:var(--h-text,#fff);font:600 clamp(26px,3vw,36px)/1 Fredoka,Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.space-dashboard-stats small{color:var(--h-muted,#c6b5bf);font:10px Nunito,Arial,sans-serif}
+.space-dashboard-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:19px}
+.space-dashboard-bottom>div:first-child>b{display:block;margin-bottom:10px;color:var(--h-text,#fff);font:800 11px Nunito,Arial,sans-serif}
+.space-week-dots{display:flex;gap:7px;flex-wrap:wrap}
+.space-week-day{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:31px;color:var(--h-muted,#c6b5bf);font:800 8px Nunito,Arial,sans-serif}
+.space-week-day i{display:block;width:23px;height:7px;border-radius:8px;background:var(--h-edge,rgba(255,255,255,.14));border:1px solid var(--h-edge-bright,rgba(255,255,255,.12))}
+.space-week-day.done i{background:var(--h-primary-bright,#ee8db3);border-color:transparent;box-shadow:0 0 12px color-mix(in srgb,var(--h-primary-bright,#ee8db3) 40%,transparent)}
+.space-week-day.today{color:var(--h-text,#fff)}
+.space-dashboard-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.space-dashboard-links button,.rap-dash-log button{border:1px solid var(--h-edge-bright,rgba(255,255,255,.2));border-radius:999px;padding:10px 14px;background:var(--h-panel-tint,rgba(255,255,255,.06));color:var(--h-text,#fff);font:800 9px Nunito,Arial,sans-serif;cursor:pointer;transition:transform .18s,border-color .18s}
+.space-dashboard-links button:hover,.rap-dash-log button:hover{transform:translateY(-2px);border-color:var(--h-primary-bright,#ee8db3)}
+.rap-home-view .space-dashboard{--h-text:#fff7fc;--h-muted:#d4bfcd;--h-secondary:#f0a6cf;--h-primary:#c64b8b;--h-primary-bright:#f08bc0;--h-panel:#24101f;--h-panel-raised:#32142c;--h-panel-tint:#421a37;--h-edge:#ffffff20;--h-edge-bright:#ffffff35;--h-reflection:#a22c7055;margin:28px 0 38px}
+.rap-home-view .space-dashboard-heading h2{color:#fff7fc}
+.rap-dash-log{display:grid;grid-template-columns:minmax(160px,1.4fr) minmax(150px,1fr) minmax(100px,.65fr) auto;align-items:end;gap:12px;margin-top:20px;padding:17px;border:1px solid var(--h-edge,rgba(255,255,255,.14));border-radius:16px;background:rgba(15,5,15,.24)}
+.rap-dash-log>div b,.rap-dash-log>div small{display:block}
+.rap-dash-log>div b{color:#fff;font:700 14px Fredoka,Nunito,sans-serif}
+.rap-dash-log>div small{margin-top:4px;color:#d4bfcd;font:10px Nunito,sans-serif}
+.rap-dash-log label{display:grid;gap:6px;color:#e5b8d2;font:900 8px Nunito,sans-serif;letter-spacing:1px}
+.rap-dash-log select,.rap-dash-log input{width:100%;min-width:0;border:1px solid #ffffff35;border-radius:10px;padding:10px;background:#200f20;color:#fff;font:600 11px Nunito,sans-serif}
+.rap-dash-log button{background:#a72d70;border-color:#d76da8;white-space:nowrap}
+.rap-dash-log #rap-dash-status{grid-column:1/-1;min-height:0;margin:0;color:#f4b6d8;font:10px Nunito,sans-serif}
+.rap-dash-note{color:#d4bfcd;font:10px Nunito,sans-serif}
+@media(max-width:760px){.space-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.space-dashboard-bottom{align-items:flex-start;flex-direction:column}.space-dashboard-links{justify-content:flex-start}.rap-dash-log{grid-template-columns:1fr 1fr}.rap-dash-log>div{grid-column:1/-1}.rap-dash-log button{grid-column:1/-1}}
+@media(max-width:420px){.space-dashboard{padding:17px}.space-dashboard-mark{flex-basis:44px;width:44px;height:44px}.space-dashboard-stats article{padding:13px 11px}.space-dashboard-stats article>span{font-size:7px}.space-week-dots{gap:4px}.space-week-day{min-width:27px}.space-week-day i{width:20px}}
