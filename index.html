@@ -167,6 +167,7 @@
   #splash-picture-paste{display:block;width:100%;margin-top:8px;box-sizing:border-box;background:#ffffff12;color:#fff;border:1px solid #ffffff35;border-radius:10px;padding:10px;font:11px/1.5 Nunito,sans-serif}
   @media(max-width:520px){.splash-picture-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+  <link rel="stylesheet" href="dashboard.css?v=three-space-dashboard-20261202">
 </head>
 <body class="entry-pending">
   <div id="launch-splash" class="launch-splash" role="status" aria-label="Welcome to Vocal Studio">
@@ -313,6 +314,23 @@
         <div><div class="rap-kicker">WELCOME TO YOUR RAP SPACE</div><h2>Make every word land.</h2><p>A creative home for timing, articulation, breath control, lyric ideas and confident performance.</p></div>
         <div class="rap-welcome-stats"><span><b>01</b> LISTEN</span><span><b>02</b> FIND THE POCKET</span><span><b>03</b> MAKE IT YOURS</span></div>
       </section>
+      <section class="space-dashboard space-dashboard--rap" aria-labelledby="rap-dashboard-title">
+        <div class="space-dashboard-heading"><div><span class="space-dashboard-kicker">YOUR FLOW AT A GLANCE</span><h2 id="rap-dashboard-title">Your rap progress</h2><p>Rap Studio is still growing, but you can already keep track of independent practice.</p></div><span class="space-dashboard-mark">♬</span></div>
+        <div class="space-dashboard-stats">
+          <article><span>SESSIONS</span><strong id="rap-dash-sessions">0</strong><small>logged sessions</small></article>
+          <article><span>PRACTICE DAYS</span><strong id="rap-dash-days">0</strong><small>days recorded</small></article>
+          <article><span>CURRENT STREAK</span><strong id="rap-dash-current">0</strong><small>days in a row</small></article>
+          <article><span>LONGEST STREAK</span><strong id="rap-dash-best">0</strong><small>personal best</small></article>
+        </div>
+        <div class="rap-dash-log">
+          <div><b>Log a rap practice</b><small>Count a session when you finish practising.</small></div>
+          <label>FOCUS<select id="rap-dash-focus"><option>Rhythm & timing</option><option>Flow & cadence</option><option>Diction & clarity</option><option>Breath & phrasing</option><option>Writing & wordplay</option><option>Performance practice</option></select></label>
+          <label>MINUTES<input id="rap-dash-minutes" type="number" min="5" max="180" step="5" value="15"></label>
+          <button type="button" id="rap-dash-log">Save practice ✓</button>
+          <p id="rap-dash-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="space-dashboard-bottom"><div><b>Last 7 days</b><div class="space-week-dots" id="rap-dash-week" aria-label="Rap practice over the last seven days"></div></div><span class="rap-dash-note">Your rap stats stay separate from Vocal and Dance.</span></div>
+      </section>
       <div class="rap-section-heading"><div><div class="rap-kicker">01 / BUILD YOUR BASE</div><h2>Rap foundations</h2></div><span>START WITH THE BASICS</span></div>
       <div class="rap-foundation-grid">
         <article class="rap-feature-card"><span class="rap-card-number">01</span><div class="rap-feature-icon">◷</div><h3>Rhythm &amp; timing</h3><p>Feel the beat, count bars and learn to place words with intention.</p><small>FOUNDATION</small></article>
@@ -364,6 +382,16 @@
         <p>A space for technique, musicality, creativity and confident performance — at a pace that lets you learn well.</p>
         <div class="dance-focus-chips"><span>FOUNDATION</span><span>FREESTYLE</span><span>PERFORMANCE</span></div>
       <button class="dance-open-studio" id="open-dance-studio" type="button">Open Dance Practice Studio <span>→</span></button>
+      </section>
+      <section class="space-dashboard space-dashboard--dance" aria-labelledby="dance-dashboard-title">
+        <div class="space-dashboard-heading"><div><span class="space-dashboard-kicker">YOUR TRAINING AT A GLANCE</span><h2 id="dance-dashboard-title">Your dance progress</h2><p>Track your sessions, practice days and consistency as you learn.</p></div><span class="space-dashboard-mark">✧</span></div>
+        <div class="space-dashboard-stats">
+          <article><span>SESSIONS</span><strong id="dance-dash-sessions">0</strong><small>logged sessions</small></article>
+          <article><span>PRACTICE DAYS</span><strong id="dance-dash-days">0</strong><small>days recorded</small></article>
+          <article><span>CURRENT STREAK</span><strong id="dance-dash-current">0</strong><small>days in a row</small></article>
+          <article><span>LONGEST STREAK</span><strong id="dance-dash-best">0</strong><small>personal best</small></article>
+        </div>
+        <div class="space-dashboard-bottom"><div><b>Last 7 days</b><div class="space-week-dots" id="dance-dash-week" aria-label="Dance practice over the last seven days"></div></div><div class="space-dashboard-links"><button type="button" data-dance-view="progress">Detailed progress ↗</button><button type="button" data-dance-view="rewards">Streaks & rewards ✦</button></div></div>
       </section>
       <div class="dance-home-section-head"><div><div class="dance-panel-kicker">01 / BUILD YOUR BASE</div><h2>Foundations</h2></div><span>THE STARTING POINT</span></div>
       <div class="dance-foundation-grid">
@@ -647,6 +675,16 @@
           <h2>Your voice journey starts here.</h2>
           <p>A space for vocal technique, musicality, creativity and confident singing — at a pace that lets you learn well.</p>
           <div class="dance-focus-chips"><span>FOUNDATION</span><span>TECHNIQUE</span><span>PERFORMANCE</span></div>
+        </section>
+        <section class="space-dashboard space-dashboard--vocal" aria-labelledby="vocal-dashboard-title">
+          <div class="space-dashboard-heading"><div><span class="space-dashboard-kicker">YOUR PRACTICE AT A GLANCE</span><h2 id="vocal-dashboard-title">Your vocal progress</h2><p>Every warm-up, comparison and practice day adds to your journey.</p></div><span class="space-dashboard-mark">♫</span></div>
+          <div class="space-dashboard-stats">
+            <article><span>ACTIVITIES</span><strong id="vocal-dash-sessions">0</strong><small>completed activities</small></article>
+            <article><span>PRACTICE DAYS</span><strong id="vocal-dash-days">0</strong><small>days recorded</small></article>
+            <article><span>CURRENT STREAK</span><strong id="vocal-dash-current">0</strong><small>days in a row</small></article>
+            <article><span>LONGEST STREAK</span><strong id="vocal-dash-best">0</strong><small>personal best</small></article>
+          </div>
+          <div class="space-dashboard-bottom"><div><b>Last 7 days</b><div class="space-week-dots" id="vocal-dash-week" aria-label="Vocal practice over the last seven days"></div></div><div class="space-dashboard-links"><button type="button" data-view="progress">Detailed progress ↗</button><button type="button" data-view="rewards">Streaks & rewards ✦</button></div></div>
         </section>
         <div class="dance-home-section-head"><div><div class="dance-panel-kicker">01 / BUILD YOUR BASE</div><h2>Vocal foundations</h2></div><span>THE STARTING POINT</span></div>
         <div class="dance-foundation-grid">
@@ -1141,6 +1179,7 @@
   <script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.min.js"></script>
 <script src="app.js?v=warmup-pattern-audio-fixes-20261201g"></script>
   <script src="companion.js?v=placement-feedback-20261116-1"></script>
+<script src="dashboards.js?v=three-space-dashboard-20261202"></script>
   <script>
     // Keep the main entry chooser independent from the larger Dance initialization.
     (() => {
