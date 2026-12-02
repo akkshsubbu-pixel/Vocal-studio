@@ -1,0 +1,20 @@
+/* Remove streak and reward features while keeping ordinary progress tracking. */
+#view-rewards,
+#dance-rewards-panel,
+.dance-rewards-panel,
+button[data-view="rewards"],
+button[data-dance-view="rewards"],
+.dance-home-card[data-view="rewards"],
+.space-dashboard-stats article:has(#vocal-dash-days),
+.space-dashboard-stats article:has(#vocal-dash-current),
+.space-dashboard-stats article:has(#vocal-dash-best),
+.space-dashboard-stats article:has(#dance-dash-days),
+.space-dashboard-stats article:has(#dance-dash-current),
+.space-dashboard-stats article:has(#dance-dash-best),
+.space-dashboard-stats article:has(#rap-dash-days),
+.space-dashboard-stats article:has(#rap-dash-current),
+.space-dashboard-stats article:has(#rap-dash-best),
+.space-dashboard-bottom > div:first-child,
+.space-dashboard-links button[data-view="rewards"],
+.space-dashboard-links button[data-dance-view="rewards"]{display:none!important}
+.space-dashboard-stats{grid-template-columns:minmax(150px,220px)}
