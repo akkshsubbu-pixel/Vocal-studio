@@ -4,7 +4,7 @@
   const themeTokenCache=new Map();let cachedThemePalette='';
   const themeColor = (token,fallback) => {const palette=document.documentElement.dataset.appPalette||'cherry';if(palette!==cachedThemePalette){themeTokenCache.clear();cachedThemePalette=palette}if(!themeTokenCache.has(token))themeTokenCache.set(token,getComputedStyle(document.documentElement).getPropertyValue(token).trim());return themeTokenCache.get(token)||fallback};
   const LIVE_PITCH_SAMPLE_INTERVAL_MS=75;
-  const state = { reference:null, take:null, refAudio:null, takeAudio:null, recorder:null, monitorStream:null, monitorCtx:null, monitorDeviceId:'', monitorTimer:null, monitorFrame:null, monitorHistory:[], monitorHold:false, monitorHoldAt:0, monitorPaused:false, monitorPauseAt:0, monitorMidi:null, monitorPendingMidi:null, monitorPendingCount:0, monitorRecent:[], monitorZoom:3, monitorRecorder:null, monitorChunks:[], monitorBlob:null, monitorBlobUrl:null, monitorRecordTimer:null, drone:null, activeWarmup:null, currentAnalysis:null, currentAligned:null, sargamSeries:null, sargamFrame:null, sargamVoice:[], sargamMicStream:null, sargamMicCtx:null, sargamMicTimer:null, sargamStart:0, sargamEnd:1, sargamMode:'live', sargamSong:null, sargamSongUrl:null, sargamLastMidi:null, sargamLastHz:null, sargamPendingMidi:null, sargamPendingCount:0, sargamLiveStart:0, sargamLastFrame:null, sargamZoomX:1, sargamZoomY:2, pitchLanguage:'western', carnaticSa:0 };
+  const state = { reference:null, take:null, refAudio:null, takeAudio:null, recorder:null, monitorStream:null, monitorCtx:null, monitorDeviceId:'', monitorTimer:null, monitorFrame:null, monitorHistory:[], monitorHold:false, monitorHoldAt:0, monitorPaused:false, monitorPauseAt:0, monitorMidi:null, monitorPendingMidi:null, monitorPendingCount:0, monitorRecent:[], monitorZoom:3, monitorRecorder:null, monitorChunks:[], monitorBlob:null, monitorBlobUrl:null, monitorRecordTimer:null, drone:null, tanpura:null, activeWarmup:null, currentAnalysis:null, currentAligned:null, sargamSeries:null, sargamFrame:null, sargamVoice:[], sargamMicStream:null, sargamMicCtx:null, sargamMicTimer:null, sargamStart:0, sargamEnd:1, sargamMode:'live', sargamSong:null, sargamSongUrl:null, sargamLastMidi:null, sargamLastHz:null, sargamPendingMidi:null, sargamPendingCount:0, sargamLiveStart:0, sargamLastFrame:null, sargamZoomX:1, sargamZoomY:2, pitchLanguage:'western', carnaticSa:0 };
   const recordingSessions={monitor:{recorder:null,chunks:[],pitch:[],startedAt:0,pausedAt:0,pausedTotal:0,timer:null,maxTimer:null,take:null,url:null,reviewFrame:null},western:{recorder:null,chunks:[],pitch:[],startedAt:0,pausedAt:0,pausedTotal:0,timer:null,maxTimer:null,take:null,url:null,reviewFrame:null}};
   const recordingDbName='vocal-studio-recordings';
   function openRecordingDb(){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(new Error('Local recording storage is unavailable in this browser.'));return}const request=indexedDB.open(recordingDbName,1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('takes'))request.result.createObjectStore('takes',{keyPath:'id'})};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error('Could not open local recording storage.'))})}
@@ -75,7 +75,7 @@
   function celebrateRewardAwards(awards){if(!awards?.length)return;const messages=awards.map(a=>a.type==='cards'?a.milestone+'-day streak! '+a.count+' scratch '+(a.count===1?'card':'cards')+' earned.':a.milestone+'-day streak! '+a.reward.name+' unlocked.');const toast=$('#reward-toast');toast.textContent='✦ '+messages.join(' ');toast.hidden=false;toast.classList.remove('show');requestAnimationFrame(()=>toast.classList.add('show'));clearTimeout(rewardToastTimer);rewardToastTimer=setTimeout(()=>{toast.classList.remove('show');setTimeout(()=>toast.hidden=true,250)},6500)}
   function recordQualifyingPractice(source,date=new Date()){const result=VocalRewards.recordPractice(rewardsState,date);rewardsState=result.state;if(!result.duplicate){persistRewards();celebrateRewardAwards(result.awards)}if($('#view-rewards').classList.contains('active'))renderRewards();window.refreshSpaceDashboards?.();return{...result,source}}
   $('#today').textContent=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric'}).format(new Date());
-  function setView(name){try{sessionStorage.setItem('vocal-studio-last-view',name)}catch(_){}$$('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${name}`));$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('#crumb').textContent=({home:'VOCAL HOME',studio:'PRACTICE STUDIO',singing:'WESTERN NOTE VISUALISER',monitor:'LIVE PITCH MONITOR',warmups:'WARM-UP SESSIONS',exercises:'EXERCISE LIBRARY',ear:'EAR TRAINING',progress:'PROGRESS & SCHEDULE',rewards:'STREAKS & REWARDS'})[name];if(name==='progress')renderProgress();if(name==='rewards')renderRewards();if(name==='singing'){drawSargam();drawRecordingReview('western')}if(name==='monitor'){drawMonitorTrail();drawRecordingReview('monitor');requestAnimationFrame(drawMonitorTrail)}window.scrollTo({top:0,behavior:'smooth'})}
+  function setView(name){if(name!=='singing')stopCarnaticTanpura();try{sessionStorage.setItem('vocal-studio-last-view',name)}catch(_){}$$('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${name}`));$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('#crumb').textContent=({home:'VOCAL HOME',studio:'PRACTICE STUDIO',singing:'WESTERN NOTE VISUALISER',monitor:'LIVE PITCH MONITOR',warmups:'WARM-UP SESSIONS',exercises:'EXERCISE LIBRARY',ear:'EAR TRAINING',progress:'PROGRESS & SCHEDULE',rewards:'STREAKS & REWARDS'})[name];if(name==='progress')renderProgress();if(name==='rewards')renderRewards();if(name==='singing'){drawSargam();drawRecordingReview('western')}if(name==='monitor'){drawMonitorTrail();drawRecordingReview('monitor');requestAnimationFrame(drawMonitorTrail)}window.scrollTo({top:0,behavior:'smooth'})}
   $$('.nav-item,[data-view="warmups"]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
   function setReady(){const ready=!!state.reference&&!!state.take;$('#analyze-btn').disabled=!ready;$('#analyze-btn').classList.toggle('enabled',ready)}
   function audioElement(blob,el){const url=URL.createObjectURL(blob);el.src=url;el.onloadedmetadata=()=>{if(el.id==='reference-audio')$('#end-time').placeholder=el.duration.toFixed(1)};return url}
@@ -266,8 +266,75 @@
   function westernMidiName(m){return noteName(m)}
   const carnaticPitchNames=['Sa','Ri₁','Ri₂ / Ga₁','Ri₃ / Ga₂','Ga₃','Ma₁','Ma₂','Pa','Da₁','Da₂ / Ni₁','Da₃ / Ni₂','Ni₃'];
   function carnaticSwara(m){const offset=((Math.round(m)-state.carnaticSa)%12+12)%12;return carnaticPitchNames[offset]}
-  function updatePitchLanguageUI(){const mode=state.pitchLanguage;$$('[data-pitch-language]').forEach(button=>{const active=button.dataset.pitchLanguage===mode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});$('#pitch-compare-readout').hidden=mode!=='compare';$('#sargam-current-label').textContent=mode==='carnatic'?'CURRENT SWARA':mode==='compare'?'WESTERN NOTE':'CURRENT NOTE';$('#carnatic-sa-status').textContent='Sa = '+westernMidiName(60+state.carnaticSa)+' · change anytime';drawSargam()}
-  function setupCarnaticControls(){const select=$('#carnatic-sa');select.value=String(state.carnaticSa);select.addEventListener('change',()=>{state.carnaticSa=Number(select.value);updatePitchLanguageUI()});$$('[data-pitch-language]').forEach(button=>button.addEventListener('click',()=>{state.pitchLanguage=button.dataset.pitchLanguage;updatePitchLanguageUI()}));$('#carnatic-auto-sa').addEventListener('click',()=>{const counts=Array(12).fill(0);for(const sample of state.sargamVoice){if(Number.isFinite(sample.m))counts[((Math.round(sample.m)%12)+12)%12]++}const best=Math.max(...counts),total=counts.reduce((sum,n)=>sum+n,0);if(total<8){$('#carnatic-sa-status').textContent='Not enough clear notes yet · sing for a few seconds, then try again.';return}const pitchClass=counts.indexOf(best);state.carnaticSa=pitchClass;select.value=String(pitchClass);updatePitchLanguageUI();$('#carnatic-sa-status').textContent='Suggested Sa: '+westernMidiName(60+pitchClass)+' · based on your most frequent recent pitch; adjust if needed.'})}
+  function updatePitchLanguageUI(){const mode=state.pitchLanguage;$$('[data-pitch-language]').forEach(button=>{const active=button.dataset.pitchLanguage===mode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});$('#pitch-compare-readout').hidden=mode!=='compare';$('#carnatic-tanpura-tools').hidden=mode==='western';if(mode==='western')stopCarnaticTanpura();$('#sargam-current-label').textContent=mode==='carnatic'?'CURRENT SWARA':mode==='compare'?'WESTERN NOTE':'CURRENT NOTE';$('#carnatic-sa-status').textContent='Sa = '+westernMidiName(60+state.carnaticSa)+' · change anytime';drawSargam()}
+
+  function stopCarnaticTanpura(){
+    const active=state.tanpura;
+    if(!active)return;
+    active.sources.forEach(source=>{try{source.stop()}catch(_){}});
+    state.tanpura=null;
+    if(active.ctx&&active.ctx.state!=='closed')active.ctx.close().catch(()=>{});
+    const button=$('#carnatic-tanpura-toggle');
+    if(button)button.textContent='▶ Play tanpura';
+    const status=$('#carnatic-tanpura-status');
+    if(status)status.textContent='Tanpura stopped.';
+  }
+  function createTanpuraStringBuffer(ctx,frequency){
+    const duration=2.4,length=Math.floor(ctx.sampleRate*duration),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+    const partials=[1,.46,.25,.13,.07,.035];
+    let peak=0;
+    for(let i=0;i<length;i++){
+      const t=i/ctx.sampleRate,envelope=(1-Math.exp(-t*140))*Math.exp(-2.05*t);
+      let sample=0;
+      for(let h=1;h<=partials.length;h++)sample+=partials[h-1]*Math.sin(2*Math.PI*frequency*h*t);
+      data[i]=sample*envelope;
+      peak=Math.max(peak,Math.abs(data[i]));
+    }
+    if(peak>0)for(let i=0;i<length;i++)data[i]=data[i]/peak*.72;
+    return buffer;
+  }
+  async function startCarnaticTanpura(){
+    stopCarnaticTanpura();
+    const status=$('#carnatic-tanpura-status'),button=$('#carnatic-tanpura-toggle');
+    try{
+      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContextClass)throw new Error('Web Audio is not supported in this browser.');
+      const ctx=new AudioContextClass();
+      await ctx.resume();
+      const master=ctx.createGain(),filter=ctx.createBiquadFilter();
+      const volume=Number($('#carnatic-tanpura-volume').value)/100;
+      master.gain.value=volume*.22;
+      filter.type='lowpass';filter.frequency.value=4300;
+      master.connect(filter);filter.connect(ctx.destination);
+      const saMidi=48+state.carnaticSa;
+      const tuning=$('#carnatic-tanpura-tuning').value;
+      const offsets=tuning==='ma'?[-7,0,12,12]:[-5,0,12,12];
+      const levels=[.58,.82,.7,.7],sources=[];
+      offsets.forEach((offset,index)=>{
+        const midi=saMidi+offset,frequency=440*Math.pow(2,(midi-69)/12);
+        const source=ctx.createBufferSource(),stringGain=ctx.createGain();
+        source.buffer=createTanpuraStringBuffer(ctx,frequency);
+        source.loop=true;stringGain.gain.value=levels[index];
+        source.connect(stringGain);stringGain.connect(master);
+        source.start(ctx.currentTime+index*.34);
+        sources.push(source);
+      });
+      state.tanpura={ctx:ctx,sources:sources,master:master};
+      button.textContent='Ⅱ Stop tanpura';
+      status.textContent='Playing '+noteName(saMidi)+' Sa · '+(tuning==='ma'?'Ma':'Pa')+' tuning. Sing along gently.';
+    }catch(error){
+      state.tanpura=null;
+      if(button)button.textContent='▶ Play tanpura';
+      if(status)status.textContent='Could not start tanpura audio: '+(error.message||'audio unavailable');
+    }
+  }
+  $('#carnatic-tanpura-toggle').addEventListener('click',()=>{if(state.tanpura)stopCarnaticTanpura();else startCarnaticTanpura()});
+  $('#carnatic-tanpura-volume').addEventListener('input',event=>{
+    if(state.tanpura)state.tanpura.master.gain.setTargetAtTime(Number(event.target.value)/100*.22,state.tanpura.ctx.currentTime,.04);
+  });
+  $('#carnatic-tanpura-tuning').addEventListener('change',()=>{if(state.tanpura)startCarnaticTanpura()});
+
+  function setupCarnaticControls(){const select=$('#carnatic-sa');select.value=String(state.carnaticSa);select.addEventListener('change',()=>{state.carnaticSa=Number(select.value);updatePitchLanguageUI();if(state.tanpura)startCarnaticTanpura()});$$('[data-pitch-language]').forEach(button=>button.addEventListener('click',()=>{state.pitchLanguage=button.dataset.pitchLanguage;updatePitchLanguageUI()}));$('#carnatic-auto-sa').addEventListener('click',()=>{const counts=Array(12).fill(0);for(const sample of state.sargamVoice){if(Number.isFinite(sample.m))counts[((Math.round(sample.m)%12)+12)%12]++}const best=Math.max(...counts),total=counts.reduce((sum,n)=>sum+n,0);if(total<8){$('#carnatic-sa-status').textContent='Not enough clear notes yet · sing for a few seconds, then try again.';return}const pitchClass=counts.indexOf(best);state.carnaticSa=pitchClass;select.value=String(pitchClass);updatePitchLanguageUI();$('#carnatic-sa-status').textContent='Suggested Sa: '+westernMidiName(60+pitchClass)+' · based on your most frequent recent pitch; adjust if needed.'})}
   setupCarnaticControls();
   function setupWesternKeys(){const sel=$('#western-key');if(sel.options.length)return;westernKeys.forEach(k=>{const o=document.createElement('option');o.value=k.i;o.textContent=k.label;sel.appendChild(o)});sel.value='0';sel.addEventListener('change',drawSargam);$('#western-spelling').addEventListener('change',()=>{[...sel.options].forEach((o,i)=>o.textContent=(($('#western-spelling').value==='flat')?flatNames:sharpNames)[i]+' Major');drawSargam()})}setupWesternKeys();
   function stopSargamMic(){if(!state.sargamMicStream)return;stopTakeRecording('western');$('#western-record').disabled=true;clearInterval(state.sargamMicTimer);state.sargamMicStream.getTracks().forEach(t=>t.stop());state.sargamMicCtx?.close().catch(()=>{});state.sargamMicStream=null;state.sargamMicCtx=null;state.sargamMicTimer=null;if(state.sargamMode!=='compare')state.sargamVoice=[];state.sargamLiveStart=0;state.sargamLastMidi=null;state.sargamPendingMidi=null;state.sargamPendingCount=0;$('#sargam-mic').textContent='Add live voice';$('#sargam-play').textContent='▶ Start live mic'}
