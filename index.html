@@ -1400,21 +1400,47 @@
 <script>
 (() => {
   const images = [
-    {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'cherry'},
-    {src:'assets/codex-clipboard-8e059a81-afec-442c-a6ec-efaf803a1f29.png',palette:'ruby'},
-    {src:'assets/codex-clipboard-91cefc0e-5e20-4a43-9c0b-bd6c7dc7937b.png',palette:'gold'},
-    {src:'assets/codex-clipboard-7fd6c7ad-e4f7-45a2-abb3-2d9da92cec83.png',palette:'lime'},
-    {src:'assets/codex-clipboard-c7483282-739a-4528-b9ad-52abd57ad8ca.png',palette:'emerald'},
-    {src:'assets/codex-clipboard-beea72a6-d93d-424c-9744-a075a17f98bc.png',palette:'teal'},
-    {src:'assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png',palette:'blue'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'cherry'},
+        {src:'assets/codex-clipboard-8e059a81-afec-442c-a6ec-efaf803a1f29.png',palette:'ruby'},
+        {src:'assets/codex-clipboard-91cefc0e-5e20-4a43-9c0b-bd6c7dc7937b.png',palette:'gold'},
+        {src:'assets/codex-clipboard-7fd6c7ad-e4f7-45a2-abb3-2d9da92cec83.png',palette:'lime'},
+        {src:'assets/codex-clipboard-c7483282-739a-4528-b9ad-52abd57ad8ca.png',palette:'emerald'},
+        {src:'assets/codex-clipboard-beea72a6-d93d-424c-9744-a075a17f98bc.png',palette:'teal'},
+        {src:'assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png',palette:'blue'},
         {src:'assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png',palette:'lavender'},
         {src:'assets/codex-clipboard-3be50533-f4e2-415d-ad22-401b86a74a27.png',palette:'purple'},
         {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'pink'},
         {src:'assets/codex-clipboard-8e059a81-afec-442c-a6ec-efaf803a1f29.png',palette:'coral'},
         {src:'assets/codex-clipboard-8e059a81-afec-442c-a6ec-efaf803a1f29.png',palette:'orange'},
         {src:'assets/codex-clipboard-c7483282-739a-4528-b9ad-52abd57ad8ca.png',palette:'mint'},
-        {src:'assets/codex-clipboard-91cefc0e-5e20-4a43-9c0b-bd6c7dc7937b.png',palette:'silver'}
-  ];
+        {src:'assets/codex-clipboard-91cefc0e-5e20-4a43-9c0b-bd6c7dc7937b.png',palette:'silver'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'crimson'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'scarlet'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'vermilion'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'tangerine'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'amber'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'chartreuse'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'spring'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'jade'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'seafoam'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'turquoise'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'aqua'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'cyan'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'azure'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'cobalt'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'indigo'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'periwinkle'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'violet'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'orchid'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'plum'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'magenta'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'fuchsia'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'rose'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'mauve'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'bronze'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'ivory'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'graphite'}
+      ];
   const paletteColors={cherry:'#170810',ruby:'#180b07',gold:'#181104',lime:'#121402',emerald:'#06140d',teal:'#061419',blue:'#07111d',lavender:'#130d20',purple:'#15091f',pink:'#1b0916',coral:'#1d0d0b',orange:'#1c1008',mint:'#081811',silver:'#11131a',crimson:'#f04466',scarlet:'#ff5148',vermilion:'#ff6847',tangerine:'#ff923e',amber:'#ffc247',chartreuse:'#c8e64a',spring:'#83df63',jade:'#42c98b',seafoam:'#58d9b2',turquoise:'#43d6c8',aqua:'#48d9e8',cyan:'#43c9f2',azure:'#4caaf5',cobalt:'#527de8',indigo:'#7169e8',periwinkle:'#8c8cf2',violet:'#a47af0',orchid:'#c06be8',plum:'#d36ad8',magenta:'#eb5dbb',fuchsia:'#ef62a5',rose:'#f06b9a',mauve:'#c77b9f',bronze:'#c58b50',ivory:'#e9d8a6',graphite:'#8793a8'};
   const savedKey='vocal-studio-splash-choice';
   const pictureKey='vocal-studio-splash-picture';
