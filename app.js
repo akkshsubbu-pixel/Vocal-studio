@@ -269,72 +269,16 @@
   function updatePitchLanguageUI(){const mode=state.pitchLanguage;$$('[data-pitch-language]').forEach(button=>{const active=button.dataset.pitchLanguage===mode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});$('#pitch-compare-readout').hidden=mode!=='compare';$('#carnatic-tanpura-tools').hidden=mode==='western';if(mode==='western')stopCarnaticTanpura();$('#sargam-current-label').textContent=mode==='carnatic'?'CURRENT SWARA':mode==='compare'?'WESTERN NOTE':'CURRENT NOTE';$('#carnatic-sa-status').textContent='Sa = '+westernMidiName(60+state.carnaticSa)+' · change anytime';drawSargam()}
 
   function stopCarnaticTanpura(){
-    const active=state.tanpura;
-    if(!active)return;
-    active.sources.forEach(source=>{try{source.stop()}catch(_){}});
+    const frame=$('#carnatic-tanpura-player');
+    if(frame&&frame.contentWindow){
+      frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*');
+    }
     state.tanpura=null;
-    if(active.ctx&&active.ctx.state!=='closed')active.ctx.close().catch(()=>{});
-    const button=$('#carnatic-tanpura-toggle');
-    if(button)button.textContent='▶ Play tanpura';
     const status=$('#carnatic-tanpura-status');
-    if(status)status.textContent='Tanpura stopped.';
+    if(status)status.textContent='Original acoustic tanpura recording · fixed G♯ tuning.';
   }
-  function createTanpuraStringBuffer(ctx,frequency){
-    const duration=2.4,length=Math.floor(ctx.sampleRate*duration),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
-    const partials=[1,.46,.25,.13,.07,.035];
-    let peak=0;
-    for(let i=0;i<length;i++){
-      const t=i/ctx.sampleRate,envelope=(1-Math.exp(-t*140))*Math.exp(-2.05*t);
-      let sample=0;
-      for(let h=1;h<=partials.length;h++)sample+=partials[h-1]*Math.sin(2*Math.PI*frequency*h*t);
-      data[i]=sample*envelope;
-      peak=Math.max(peak,Math.abs(data[i]));
-    }
-    if(peak>0)for(let i=0;i<length;i++)data[i]=data[i]/peak*.72;
-    return buffer;
-  }
-  async function startCarnaticTanpura(){
-    stopCarnaticTanpura();
-    const status=$('#carnatic-tanpura-status'),button=$('#carnatic-tanpura-toggle');
-    try{
-      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-      if(!AudioContextClass)throw new Error('Web Audio is not supported in this browser.');
-      const ctx=new AudioContextClass();
-      await ctx.resume();
-      const master=ctx.createGain(),filter=ctx.createBiquadFilter();
-      const volume=Number($('#carnatic-tanpura-volume').value)/100;
-      master.gain.value=volume*.22;
-      filter.type='lowpass';filter.frequency.value=4300;
-      master.connect(filter);filter.connect(ctx.destination);
-      const saMidi=48+state.carnaticSa;
-      const tuning=$('#carnatic-tanpura-tuning').value;
-      const offsets=tuning==='ma'?[-7,0,12,12]:[-5,0,12,12];
-      const levels=[.58,.82,.7,.7],sources=[];
-      offsets.forEach((offset,index)=>{
-        const midi=saMidi+offset,frequency=440*Math.pow(2,(midi-69)/12);
-        const source=ctx.createBufferSource(),stringGain=ctx.createGain();
-        source.buffer=createTanpuraStringBuffer(ctx,frequency);
-        source.loop=true;stringGain.gain.value=levels[index];
-        source.connect(stringGain);stringGain.connect(master);
-        source.start(ctx.currentTime+index*.34);
-        sources.push(source);
-      });
-      state.tanpura={ctx:ctx,sources:sources,master:master};
-      button.textContent='Ⅱ Stop tanpura';
-      status.textContent='Playing '+noteName(saMidi)+' Sa · '+(tuning==='ma'?'Ma':'Pa')+' tuning. Sing along gently.';
-    }catch(error){
-      state.tanpura=null;
-      if(button)button.textContent='▶ Play tanpura';
-      if(status)status.textContent='Could not start tanpura audio: '+(error.message||'audio unavailable');
-    }
-  }
-  $('#carnatic-tanpura-toggle').addEventListener('click',()=>{if(state.tanpura)stopCarnaticTanpura();else startCarnaticTanpura()});
-  $('#carnatic-tanpura-volume').addEventListener('input',event=>{
-    if(state.tanpura)state.tanpura.master.gain.setTargetAtTime(Number(event.target.value)/100*.22,state.tanpura.ctx.currentTime,.04);
-  });
-  $('#carnatic-tanpura-tuning').addEventListener('change',()=>{if(state.tanpura)startCarnaticTanpura()});
 
-  function setupCarnaticControls(){const select=$('#carnatic-sa');select.value=String(state.carnaticSa);select.addEventListener('change',()=>{state.carnaticSa=Number(select.value);updatePitchLanguageUI();if(state.tanpura)startCarnaticTanpura()});$$('[data-pitch-language]').forEach(button=>button.addEventListener('click',()=>{state.pitchLanguage=button.dataset.pitchLanguage;updatePitchLanguageUI()}));$('#carnatic-auto-sa').addEventListener('click',()=>{const counts=Array(12).fill(0);for(const sample of state.sargamVoice){if(Number.isFinite(sample.m))counts[((Math.round(sample.m)%12)+12)%12]++}const best=Math.max(...counts),total=counts.reduce((sum,n)=>sum+n,0);if(total<8){$('#carnatic-sa-status').textContent='Not enough clear notes yet · sing for a few seconds, then try again.';return}const pitchClass=counts.indexOf(best);state.carnaticSa=pitchClass;select.value=String(pitchClass);updatePitchLanguageUI();$('#carnatic-sa-status').textContent='Suggested Sa: '+westernMidiName(60+pitchClass)+' · based on your most frequent recent pitch; adjust if needed.'})}
+  function setupCarnaticControls(){const select=$('#carnatic-sa');select.value=String(state.carnaticSa);select.addEventListener('change',()=>{state.carnaticSa=Number(select.value);updatePitchLanguageUI();const status=$('#carnatic-tanpura-status');if(status)status.textContent=state.carnaticSa===8?'Perfect — your Sa is G♯, matching this tanpura recording.':'This recording is fixed at G♯. Set YOUR SA to G♯ to sing in tune.';});$$('[data-pitch-language]').forEach(button=>button.addEventListener('click',()=>{state.pitchLanguage=button.dataset.pitchLanguage;updatePitchLanguageUI()}));$('#carnatic-auto-sa').addEventListener('click',()=>{const counts=Array(12).fill(0);for(const sample of state.sargamVoice){if(Number.isFinite(sample.m))counts[((Math.round(sample.m)%12)+12)%12]++}const best=Math.max(...counts),total=counts.reduce((sum,n)=>sum+n,0);if(total<8){$('#carnatic-sa-status').textContent='Not enough clear notes yet · sing for a few seconds, then try again.';return}const pitchClass=counts.indexOf(best);state.carnaticSa=pitchClass;select.value=String(pitchClass);updatePitchLanguageUI();$('#carnatic-sa-status').textContent='Suggested Sa: '+westernMidiName(60+pitchClass)+' · based on your most frequent recent pitch; adjust if needed.'})}
   setupCarnaticControls();
   function setupWesternKeys(){const sel=$('#western-key');if(sel.options.length)return;westernKeys.forEach(k=>{const o=document.createElement('option');o.value=k.i;o.textContent=k.label;sel.appendChild(o)});sel.value='0';sel.addEventListener('change',drawSargam);$('#western-spelling').addEventListener('change',()=>{[...sel.options].forEach((o,i)=>o.textContent=(($('#western-spelling').value==='flat')?flatNames:sharpNames)[i]+' Major');drawSargam()})}setupWesternKeys();
   function stopSargamMic(){if(!state.sargamMicStream)return;stopTakeRecording('western');$('#western-record').disabled=true;clearInterval(state.sargamMicTimer);state.sargamMicStream.getTracks().forEach(t=>t.stop());state.sargamMicCtx?.close().catch(()=>{});state.sargamMicStream=null;state.sargamMicCtx=null;state.sargamMicTimer=null;if(state.sargamMode!=='compare')state.sargamVoice=[];state.sargamLiveStart=0;state.sargamLastMidi=null;state.sargamPendingMidi=null;state.sargamPendingCount=0;$('#sargam-mic').textContent='Add live voice';$('#sargam-play').textContent='▶ Start live mic'}
