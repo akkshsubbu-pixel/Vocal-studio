@@ -1455,7 +1455,28 @@
   const result=document.getElementById('splash-quiz-result');
   const customColourInput=document.getElementById('splash-custom-colour');
   const customColourKey='vocal-studio-splash-custom-colour';
-  const applyCustomColour=colour=>{document.documentElement.style.setProperty('--h-primary',colour);document.documentElement.style.setProperty('--h-primary-bright',colour);document.documentElement.style.setProperty('--h-secondary',colour);document.documentElement.style.setProperty('--h-glow',colour+'3d');};
+  let customColourActive=false;
+  const applyCustomColour=colour=>{
+    const root=document.documentElement;
+    root.style.setProperty('--h-primary',colour);
+    root.style.setProperty('--h-primary-bright',colour);
+    root.style.setProperty('--h-secondary',colour);
+    root.style.setProperty('--h-glow',colour+'55');
+    root.style.setProperty('--chart-user',colour);
+    const hex=colour.replace('#','');
+    if(/^[0-9a-f]{6}$/i.test(hex)){
+      const r=parseInt(hex.slice(0,2),16)/255,g=parseInt(hex.slice(2,4),16)/255,b=parseInt(hex.slice(4,6),16)/255;
+      const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+      let h=0;
+      if(d){if(max===r)h=60*(((g-b)/d)%6);else if(max===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4);}
+      h=(h+360)%360;
+      root.style.setProperty('--h-edge','hsla('+h+',65%,78%,.3)');
+      root.style.setProperty('--h-edge-bright','hsla('+h+',85%,82%,.55)');
+      root.style.setProperty('--h-reflection','hsla('+h+',85%,70%,.14)');
+    }
+  };
+  customColourInput.addEventListener('input',()=>{customColourActive=true;applyCustomColour(customColourInput.value);result.textContent='Custom colour previewed. Press Save my splash to keep it.';});
+
   let chosen=localStorage.getItem(savedKey)||document.documentElement.dataset.appPalette||'';
   let selectedPicture=localStorage.getItem(pictureKey)||'';
   let customPicture=localStorage.getItem(customPictureKey)||'';
@@ -1507,12 +1528,29 @@
   modal.querySelectorAll('[data-close-splash-customizer]').forEach(b=>b.addEventListener('click',()=>modal.classList.remove('open')));
   modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
   document.querySelectorAll('#splash-vibe-options button').forEach(b=>b.addEventListener('click',()=>{vibe=b.dataset.vibe;mark('#splash-vibe-options button','data-vibe',vibe);suggest();}));
-  document.querySelectorAll('#splash-palette-options button').forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.palette;mark('#splash-palette-options button','data-palette',chosen);result.textContent='Selected: '+chosen.charAt(0).toUpperCase()+chosen.slice(1)+'.';}));
-  document.getElementById('splash-save').addEventListener('click',()=>{saveImageRatio();localStorage.setItem(imageFitKey,imageFit);setImageFit();if(!chosen)chosen='cherry';localStorage.setItem(savedKey,chosen);if(customPicture){localStorage.setItem(customPictureKey,customPicture);localStorage.removeItem(pictureKey);}else if(selectedPicture){localStorage.setItem(pictureKey,selectedPicture);localStorage.removeItem(customPictureKey);}apply(chosen);if(customColourInput.value && customColourInput.value!=='#e33762'){localStorage.setItem(customColourKey,customColourInput.value);applyCustomColour(customColourInput.value);}else{localStorage.removeItem(customColourKey);}result.textContent='Your splash is saved!';modal.classList.remove('open');});
-  document.getElementById('splash-reset').addEventListener('click',()=>{localStorage.removeItem(savedKey);localStorage.removeItem(pictureKey);localStorage.removeItem(customPictureKey);localStorage.removeItem(customColourKey);localStorage.removeItem(imageFitKey);localStorage.removeItem(imageRatioKey);localStorage.removeItem(customRatioWidthKey);localStorage.removeItem(customRatioHeightKey);imageFit='contain';imageRatio='original';setImageFit();setImageRatio();chosen='';result.textContent='Rotating colours are back on.';modal.classList.remove('open');location.reload();});
+  document.querySelectorAll('#splash-palette-options button').forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.palette;customColourActive=false;localStorage.removeItem(customColourKey);mark('#splash-palette-options button','data-palette',chosen);apply(chosen);result.textContent='Selected: '+chosen.charAt(0).toUpperCase()+chosen.slice(1)+'. Press Save my splash to keep it.';}));
+  document.getElementById('splash-save').addEventListener('click',()=>{
+    try{
+      saveImageRatio();localStorage.setItem(imageFitKey,imageFit);setImageFit();
+      if(!chosen)chosen='cherry';
+      localStorage.setItem(savedKey,chosen);
+      if(customPicture){localStorage.setItem(customPictureKey,customPicture);localStorage.removeItem(pictureKey);}
+      else if(selectedPicture){localStorage.setItem(pictureKey,selectedPicture);localStorage.removeItem(customPictureKey);}
+      else{localStorage.removeItem(pictureKey);localStorage.removeItem(customPictureKey);}
+      apply(chosen);
+      if(customColourActive){localStorage.setItem(customColourKey,customColourInput.value);applyCustomColour(customColourInput.value);}
+      else{localStorage.removeItem(customColourKey);}
+      result.textContent='Saved! Your colour will stay when you reopen the app.';
+      modal.classList.remove('open');
+    }catch(error){
+      console.error('Could not save splash settings',error);
+      result.textContent='Could not save yet. Your browser storage may be full or blocked. Try removing a large uploaded splash image and saving again.';
+    }
+  });
+  document.getElementById('splash-reset').addEventListener('click',()=>{localStorage.removeItem(savedKey);localStorage.removeItem(pictureKey);localStorage.removeItem(customPictureKey);localStorage.removeItem(customColourKey);customColourActive=false;customColourInput.value='#e33762';localStorage.removeItem(imageFitKey);localStorage.removeItem(imageRatioKey);localStorage.removeItem(customRatioWidthKey);localStorage.removeItem(customRatioHeightKey);imageFit='contain';imageRatio='original';setImageFit();setImageRatio();chosen='';result.textContent='Rotating colours are back on.';modal.classList.remove('open');location.reload();});
   if(chosen)apply(chosen);
   setImageFit();
-  const savedCustomColour=localStorage.getItem(customColourKey);if(savedCustomColour)applyCustomColour(savedCustomColour);
+  const savedCustomColour=localStorage.getItem(customColourKey);if(savedCustomColour){customColourInput.value=savedCustomColour;customColourActive=true;applyCustomColour(savedCustomColour);}
   setImageRatio();
   markPicture();
 })();
