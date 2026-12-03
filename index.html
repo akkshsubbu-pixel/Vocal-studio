@@ -829,6 +829,15 @@
 <button type="button" class="button secondary" id="carnatic-auto-sa">Suggest Sa from singing</button>
 <span id="carnatic-sa-status" aria-live="polite">Choose the tonic that feels like home.</span>
 </div>
+<div class="carnatic-tanpura-tools" id="carnatic-tanpura-tools" hidden>
+  <div class="tanpura-heading"><strong> TANPURA REFERENCE </strong><span>Continuous drone while you sing</span></div>
+  <label for="carnatic-tanpura-tuning">TUNING</label>
+  <select id="carnatic-tanpura-tuning" aria-label="Tanpura tuning"><option value="pa">Sa · Pa · Sa · Sa</option><option value="ma">Sa · Ma · Sa · Sa</option></select>
+  <label for="carnatic-tanpura-volume">VOLUME</label>
+  <input id="carnatic-tanpura-volume" type="range" min="0" max="100" value="28" aria-label="Tanpura volume">
+  <button type="button" class="button secondary" id="carnatic-tanpura-toggle">▶ Play tanpura</button>
+  <span id="carnatic-tanpura-status" aria-live="polite">Choose Sa, then play your reference.</span>
+</div>
 <div class="pitch-compare-readout" id="pitch-compare-readout" hidden>
 <div><small>WESTERN NOTE</small><strong id="pitch-western-value">—</strong></div>
 <div><small>CARNATIC SWARA</small><strong id="pitch-carnatic-value">—</strong></div>
