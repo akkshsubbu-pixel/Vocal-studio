@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="monitor-big.css">
   <link rel="stylesheet" href="monitor-dark.css">
   <link rel="stylesheet" href="rewards.css">
-  <link rel="stylesheet" href="splash.css?v=personalize-bouncy-20261201">
+  <link rel="stylesheet" href="splash.css?v=colour-wheel-20261203">
   <link rel="stylesheet" href="theme-cherry.css">
-  <link rel="stylesheet" href="theme-dynamic.css">
+  <link rel="stylesheet" href="theme-dynamic.css?v=colour-wheel-20261203">
   <link rel="stylesheet" href="dance-home.css?v=dance-home-vibe-20261201">
   <link rel="stylesheet" href="live-line.css?v=live-line-cover-alignment-20261114">
   <link rel="stylesheet" href="vocal-home.css?v=vocal-home-vibe-20261201">
@@ -41,7 +41,33 @@
         {src:'assets/codex-clipboard-8e059a81-afec-442c-a6ec-efaf803a1f29.png',palette:'coral'},
         {src:'assets/codex-clipboard-8e059a81-afec-442c-a6ec-efaf803a1f29.png',palette:'orange'},
         {src:'assets/codex-clipboard-c7483282-739a-4528-b9ad-52abd57ad8ca.png',palette:'mint'},
-        {src:'assets/codex-clipboard-91cefc0e-5e20-4a43-9c0b-bd6c7dc7937b.png',palette:'silver'}
+        {src:'assets/codex-clipboard-91cefc0e-5e20-4a43-9c0b-bd6c7dc7937b.png',palette:'silver'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'crimson'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'scarlet'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'vermilion'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'tangerine'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'amber'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'chartreuse'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'spring'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'jade'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'seafoam'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'turquoise'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'aqua'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'cyan'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'azure'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'cobalt'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'indigo'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'periwinkle'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'violet'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'orchid'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'plum'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'magenta'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'fuchsia'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'rose'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'mauve'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'bronze'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'ivory'},
+        {src:'assets/codex-clipboard-4867f544-5382-49d8-b7aa-2c66a13402e2.png',palette:'graphite'}
       ];
       const key = 'vocal-studio-splash-next-index';
       let index = 0;
@@ -164,6 +190,33 @@
   .splash-palette-options button[data-palette=orange] .splash-palette-swatch{background:linear-gradient(135deg,#ffd09a,#994a20)}
   .splash-palette-options button[data-palette=mint] .splash-palette-swatch{background:linear-gradient(135deg,#b6f0d5,#276b56)}
   .splash-palette-options button[data-palette=silver] .splash-palette-swatch{background:linear-gradient(135deg,#e4e9f2,#536071)}
+  .splash-palette-options{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.splash-palette-options button[data-palette=crimson] .splash-palette-swatch{background:linear-gradient(135deg,#f04466,hsl(348 62% 22%))}
+.splash-palette-options button[data-palette=scarlet] .splash-palette-swatch{background:linear-gradient(135deg,#ff5148,hsl(4 62% 22%))}
+.splash-palette-options button[data-palette=vermilion] .splash-palette-swatch{background:linear-gradient(135deg,#ff6847,hsl(14 62% 22%))}
+.splash-palette-options button[data-palette=tangerine] .splash-palette-swatch{background:linear-gradient(135deg,#ff923e,hsl(27 62% 22%))}
+.splash-palette-options button[data-palette=amber] .splash-palette-swatch{background:linear-gradient(135deg,#ffc247,hsl(39 62% 22%))}
+.splash-palette-options button[data-palette=chartreuse] .splash-palette-swatch{background:linear-gradient(135deg,#c8e64a,hsl(78 62% 22%))}
+.splash-palette-options button[data-palette=spring] .splash-palette-swatch{background:linear-gradient(135deg,#83df63,hsl(105 62% 22%))}
+.splash-palette-options button[data-palette=jade] .splash-palette-swatch{background:linear-gradient(135deg,#42c98b,hsl(145 62% 22%))}
+.splash-palette-options button[data-palette=seafoam] .splash-palette-swatch{background:linear-gradient(135deg,#58d9b2,hsl(160 62% 22%))}
+.splash-palette-options button[data-palette=turquoise] .splash-palette-swatch{background:linear-gradient(135deg,#43d6c8,hsl(174 62% 22%))}
+.splash-palette-options button[data-palette=aqua] .splash-palette-swatch{background:linear-gradient(135deg,#48d9e8,hsl(188 62% 22%))}
+.splash-palette-options button[data-palette=cyan] .splash-palette-swatch{background:linear-gradient(135deg,#43c9f2,hsl(195 62% 22%))}
+.splash-palette-options button[data-palette=azure] .splash-palette-swatch{background:linear-gradient(135deg,#4caaf5,hsl(207 62% 22%))}
+.splash-palette-options button[data-palette=cobalt] .splash-palette-swatch{background:linear-gradient(135deg,#527de8,hsl(222 62% 22%))}
+.splash-palette-options button[data-palette=indigo] .splash-palette-swatch{background:linear-gradient(135deg,#7169e8,hsl(242 62% 22%))}
+.splash-palette-options button[data-palette=periwinkle] .splash-palette-swatch{background:linear-gradient(135deg,#8c8cf2,hsl(255 62% 22%))}
+.splash-palette-options button[data-palette=violet] .splash-palette-swatch{background:linear-gradient(135deg,#a47af0,hsl(270 62% 22%))}
+.splash-palette-options button[data-palette=orchid] .splash-palette-swatch{background:linear-gradient(135deg,#c06be8,hsl(285 62% 22%))}
+.splash-palette-options button[data-palette=plum] .splash-palette-swatch{background:linear-gradient(135deg,#d36ad8,hsl(300 62% 22%))}
+.splash-palette-options button[data-palette=magenta] .splash-palette-swatch{background:linear-gradient(135deg,#eb5dbb,hsl(315 62% 22%))}
+.splash-palette-options button[data-palette=fuchsia] .splash-palette-swatch{background:linear-gradient(135deg,#ef62a5,hsl(326 62% 22%))}
+.splash-palette-options button[data-palette=rose] .splash-palette-swatch{background:linear-gradient(135deg,#f06b9a,hsl(338 62% 22%))}
+.splash-palette-options button[data-palette=mauve] .splash-palette-swatch{background:linear-gradient(135deg,#c77b9f,hsl(322 62% 22%))}
+.splash-palette-options button[data-palette=bronze] .splash-palette-swatch{background:linear-gradient(135deg,#c58b50,hsl(30 62% 22%))}
+.splash-palette-options button[data-palette=ivory] .splash-palette-swatch{background:linear-gradient(135deg,#e9d8a6,hsl(48 62% 22%))}
+.splash-palette-options button[data-palette=graphite] .splash-palette-swatch{background:linear-gradient(135deg,#8793a8,hsl(220 62% 22%))}
   #splash-picture-paste{display:block;width:100%;margin-top:8px;box-sizing:border-box;background:#ffffff12;color:#fff;border:1px solid #ffffff35;border-radius:10px;padding:10px;font:11px/1.5 Nunito,sans-serif}
   @media(max-width:520px){.splash-picture-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -260,6 +313,32 @@
         <button type="button" data-palette="orange" aria-pressed="false"><span class="splash-palette-swatch"></span>Orange</button>
         <button type="button" data-palette="mint" aria-pressed="false"><span class="splash-palette-swatch"></span>Mint</button>
         <button type="button" data-palette="silver" aria-pressed="false"><span class="splash-palette-swatch"></span>Silver</button>
+        <button type="button" data-palette="crimson" aria-pressed="false"><span class="splash-palette-swatch"></span>Crimson</button>
+        <button type="button" data-palette="scarlet" aria-pressed="false"><span class="splash-palette-swatch"></span>Scarlet</button>
+        <button type="button" data-palette="vermilion" aria-pressed="false"><span class="splash-palette-swatch"></span>Vermilion</button>
+        <button type="button" data-palette="tangerine" aria-pressed="false"><span class="splash-palette-swatch"></span>Tangerine</button>
+        <button type="button" data-palette="amber" aria-pressed="false"><span class="splash-palette-swatch"></span>Amber</button>
+        <button type="button" data-palette="chartreuse" aria-pressed="false"><span class="splash-palette-swatch"></span>Chartreuse</button>
+        <button type="button" data-palette="spring" aria-pressed="false"><span class="splash-palette-swatch"></span>Spring</button>
+        <button type="button" data-palette="jade" aria-pressed="false"><span class="splash-palette-swatch"></span>Jade</button>
+        <button type="button" data-palette="seafoam" aria-pressed="false"><span class="splash-palette-swatch"></span>Seafoam</button>
+        <button type="button" data-palette="turquoise" aria-pressed="false"><span class="splash-palette-swatch"></span>Turquoise</button>
+        <button type="button" data-palette="aqua" aria-pressed="false"><span class="splash-palette-swatch"></span>Aqua</button>
+        <button type="button" data-palette="cyan" aria-pressed="false"><span class="splash-palette-swatch"></span>Cyan</button>
+        <button type="button" data-palette="azure" aria-pressed="false"><span class="splash-palette-swatch"></span>Azure</button>
+        <button type="button" data-palette="cobalt" aria-pressed="false"><span class="splash-palette-swatch"></span>Cobalt</button>
+        <button type="button" data-palette="indigo" aria-pressed="false"><span class="splash-palette-swatch"></span>Indigo</button>
+        <button type="button" data-palette="periwinkle" aria-pressed="false"><span class="splash-palette-swatch"></span>Periwinkle</button>
+        <button type="button" data-palette="violet" aria-pressed="false"><span class="splash-palette-swatch"></span>Violet</button>
+        <button type="button" data-palette="orchid" aria-pressed="false"><span class="splash-palette-swatch"></span>Orchid</button>
+        <button type="button" data-palette="plum" aria-pressed="false"><span class="splash-palette-swatch"></span>Plum</button>
+        <button type="button" data-palette="magenta" aria-pressed="false"><span class="splash-palette-swatch"></span>Magenta</button>
+        <button type="button" data-palette="fuchsia" aria-pressed="false"><span class="splash-palette-swatch"></span>Fuchsia</button>
+        <button type="button" data-palette="rose" aria-pressed="false"><span class="splash-palette-swatch"></span>Rose</button>
+        <button type="button" data-palette="mauve" aria-pressed="false"><span class="splash-palette-swatch"></span>Mauve</button>
+        <button type="button" data-palette="bronze" aria-pressed="false"><span class="splash-palette-swatch"></span>Bronze</button>
+        <button type="button" data-palette="ivory" aria-pressed="false"><span class="splash-palette-swatch"></span>Ivory</button>
+        <button type="button" data-palette="graphite" aria-pressed="false"><span class="splash-palette-swatch"></span>Graphite</button>
       </div>
       <div class="splash-quiz-result" id="splash-quiz-result" aria-live="polite">Your current look is ready to customise.</div>
       <div class="splash-customizer-actions"><button type="button" id="splash-reset">Use rotating colours</button><button type="button" id="splash-save">Save my splash</button></div>
@@ -1336,7 +1415,7 @@
         {src:'assets/codex-clipboard-c7483282-739a-4528-b9ad-52abd57ad8ca.png',palette:'mint'},
         {src:'assets/codex-clipboard-91cefc0e-5e20-4a43-9c0b-bd6c7dc7937b.png',palette:'silver'}
   ];
-  const paletteColors={cherry:'#170810',ruby:'#180b07',gold:'#181104',lime:'#121402',emerald:'#06140d',teal:'#061419',blue:'#07111d',lavender:'#130d20',purple:'#15091f',pink:'#1b0916',coral:'#1d0d0b',orange:'#1c1008',mint:'#081811',silver:'#11131a'};
+  const paletteColors={cherry:'#170810',ruby:'#180b07',gold:'#181104',lime:'#121402',emerald:'#06140d',teal:'#061419',blue:'#07111d',lavender:'#130d20',purple:'#15091f',pink:'#1b0916',coral:'#1d0d0b',orange:'#1c1008',mint:'#081811',silver:'#11131a',crimson:'#f04466',scarlet:'#ff5148',vermilion:'#ff6847',tangerine:'#ff923e',amber:'#ffc247',chartreuse:'#c8e64a',spring:'#83df63',jade:'#42c98b',seafoam:'#58d9b2',turquoise:'#43d6c8',aqua:'#48d9e8',cyan:'#43c9f2',azure:'#4caaf5',cobalt:'#527de8',indigo:'#7169e8',periwinkle:'#8c8cf2',violet:'#a47af0',orchid:'#c06be8',plum:'#d36ad8',magenta:'#eb5dbb',fuchsia:'#ef62a5',rose:'#f06b9a',mauve:'#c77b9f',bronze:'#c58b50',ivory:'#e9d8a6',graphite:'#8793a8'};
   const savedKey='vocal-studio-splash-choice';
   const pictureKey='vocal-studio-splash-picture';
   const customPictureKey='vocal-studio-splash-custom-picture';
@@ -1377,7 +1456,7 @@
   const customColourInput=document.getElementById('splash-custom-colour');
   const customColourKey='vocal-studio-splash-custom-colour';
   const applyCustomColour=colour=>{document.documentElement.style.setProperty('--h-primary',colour);document.documentElement.style.setProperty('--h-primary-bright',colour);document.documentElement.style.setProperty('--h-secondary',colour);document.documentElement.style.setProperty('--h-glow',colour+'3d');};
-  let chosen=localStorage.getItem(savedKey)||'';
+  let chosen=localStorage.getItem(savedKey)||document.documentElement.dataset.appPalette||'';
   let selectedPicture=localStorage.getItem(pictureKey)||'';
   let customPicture=localStorage.getItem(customPictureKey)||'';
   let vibe='playful';
@@ -1385,8 +1464,30 @@
   const activePicture=()=>customPicture||selectedPicture||current().src;
   const markPicture=()=>{document.querySelectorAll('#splash-picture-options button').forEach(b=>b.setAttribute('aria-pressed',String(!customPicture&&b.dataset.picture===selectedPicture)));const preview=document.getElementById('splash-picture-preview');if(customPicture){preview.src=customPicture;preview.hidden=false;}else{preview.hidden=true;}};
   const mark=(selector,attr,value)=>document.querySelectorAll(selector).forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===value)));
+  const paletteHues={crimson:348,scarlet:4,vermilion:14,tangerine:27,amber:39,chartreuse:78,spring:105,jade:145,seafoam:160,turquoise:174,aqua:188,cyan:195,azure:207,cobalt:222,indigo:242,periwinkle:255,violet:270,orchid:285,plum:300,magenta:315,fuchsia:326,rose:338,mauve:322,bronze:30,ivory:48,graphite:220};
+  const applyWheelTheme=palette=>{
+    const hue=paletteHues[palette];if(hue===undefined)return;
+    const root=document.documentElement;
+    const set=(key,value)=>root.style.setProperty(key,value);
+    const hsl=(sat,light)=>'hsl('+hue+' '+sat+'% '+light+'%)';
+    set('--h-bg',hsl(42,7));set('--h-bg-light',hsl(48,24));set('--h-bg-secondary',hsl(45,15));
+    set('--h-panel',hsl(38,11));set('--h-panel-raised',hsl(40,16));set('--h-panel-tint',hsl(42,13));
+    set('--h-text','#fff8f5');set('--h-muted',hsl(20,30,76));set('--h-soft',hsl(20,28,82));
+    set('--h-primary',paletteColors[palette]);set('--h-primary-bright',hsl(48,94));set('--h-primary-deep',hsl(62,29));
+    set('--h-secondary',hsl(54,80));set('--h-metal','#f1e8e2');set('--h-edge','hsla('+hue+',55%,85%,.27)');
+    set('--h-edge-bright','hsla('+hue+',85%,82%,.48)');set('--h-glow','hsla('+hue+',85%,58%,.24)');
+    set('--h-reflection','hsla('+hue+',85%,70%,.12)');set('--h-focus',hsl(48,82));set('--h-button-text','#fff');
+    set('--chart-bg',hsl(40,6));set('--chart-grid',hsl(48,22));set('--chart-grid-strong',hsl(48,43));
+    set('--chart-label','#fff8f5');set('--chart-muted',hsl(20,30,76));set('--chart-time',hsl(20,28,68));
+    set('--chart-tick',hsl(42,13));set('--chart-ref',hsl(48,91));set('--chart-user',paletteColors[palette]);
+    set('--chart-uncertain',hsl(24,30,72));set('--chart-transition','#f3d18b');set('--chart-cursor','#fffaf7');
+    set('--chart-drone','hsla('+hue+',85%,70%,.28)');set('--chart-glow-a',paletteColors[palette]);
+    set('--chart-glow-b',hsl(48,94));set('--chart-glow-c','#f1e8e2');
+    set('--scratch-a',paletteColors[palette]);set('--scratch-b','#f1e8e2');set('--scratch-c',hsl(62,29));set('--scratch-ink','#302638');
+  };
   const apply=palette=>{
     const item=images.find(x=>x.palette===palette);if(!item)return;
+    applyWheelTheme(palette);
     document.documentElement.dataset.appPalette=item.palette;
     document.querySelector('meta[name="theme-color"]').content=paletteColors[item.palette];
     const image=activePicture();
