@@ -1464,12 +1464,12 @@
   const activePicture=()=>customPicture||selectedPicture||current().src;
   const markPicture=()=>{document.querySelectorAll('#splash-picture-options button').forEach(b=>b.setAttribute('aria-pressed',String(!customPicture&&b.dataset.picture===selectedPicture)));const preview=document.getElementById('splash-picture-preview');if(customPicture){preview.src=customPicture;preview.hidden=false;}else{preview.hidden=true;}};
   const mark=(selector,attr,value)=>document.querySelectorAll(selector).forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===value)));
-  const paletteHues={crimson:348,scarlet:4,vermilion:14,tangerine:27,amber:39,chartreuse:78,spring:105,jade:145,seafoam:160,turquoise:174,aqua:188,cyan:195,azure:207,cobalt:222,indigo:242,periwinkle:255,violet:270,orchid:285,plum:300,magenta:315,fuchsia:326,rose:338,mauve:322,bronze:30,ivory:48,graphite:220};
+  const paletteHues={lavender:258,purple:275,pink:326,coral:12,orange:28,mint:153,silver:215,crimson:348,scarlet:4,vermilion:14,tangerine:27,amber:39,chartreuse:78,spring:105,jade:145,seafoam:160,turquoise:174,aqua:188,cyan:195,azure:207,cobalt:222,indigo:242,periwinkle:255,violet:270,orchid:285,plum:300,magenta:315,fuchsia:326,rose:338,mauve:322,bronze:30,ivory:48,graphite:220};
   const applyWheelTheme=palette=>{
     const hue=paletteHues[palette];if(hue===undefined)return;
     const root=document.documentElement;
     const set=(key,value)=>root.style.setProperty(key,value);
-    const hsl=(sat,light)=>'hsl('+hue+' '+sat+'% '+light+'%)';
+    const hsl=(...parts)=>parts.length===2?'hsl('+hue+' '+parts[0]+'% '+parts[1]+'%)':'hsl('+parts[0]+' '+parts[1]+'% '+parts[2]+'%)';
     set('--h-bg',hsl(42,7));set('--h-bg-light',hsl(48,24));set('--h-bg-secondary',hsl(45,15));
     set('--h-panel',hsl(38,11));set('--h-panel-raised',hsl(40,16));set('--h-panel-tint',hsl(42,13));
     set('--h-text','#fff8f5');set('--h-muted',hsl(20,30,76));set('--h-soft',hsl(20,28,82));
