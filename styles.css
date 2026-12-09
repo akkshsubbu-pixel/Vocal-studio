@@ -234,3 +234,20 @@
 .warmup-breath-monitor{margin:16px 0;padding:16px;border:1px solid rgba(150,140,170,.2);border-radius:16px;background:rgba(255,255,255,.75)}
 .warmup-breath-track{height:14px;border-radius:999px;background:#eeeaf2;overflow:hidden;margin:14px 0}
 #warmup-breath-level{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#63dfb1,#d9ed78,#ef8aa8);transition:width .08s linear}
+
+/* Singer AI song-practice coaching */
+.singer-ai-panel{margin-top:15px;padding:16px;border:1px solid #e8ede8;border-radius:9px;background:linear-gradient(145deg,#fbfcfa,#f4f7f3)}
+.singer-ai-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.singer-ai-heading .eyebrow{margin-bottom:6px;color:var(--teal)}
+.singer-ai-heading h3{font:500 17px var(--serif);margin:0;color:var(--ink)}
+.singer-ai-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e8f0eb;color:var(--teal);font-size:18px}
+.singer-ai-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 10px}
+.singer-ai-metrics>div{min-width:0;padding:9px;background:#fff;border:1px solid #edf0eb;border-radius:7px}
+.singer-ai-metrics small{display:block;font-size:7px;letter-spacing:.7px;color:#929890}
+.singer-ai-metrics b{display:block;margin-top:5px;font-size:10px;color:#46564b;overflow-wrap:anywhere}
+.singer-ai-intro,.singer-ai-status{font-size:9px;line-height:1.6;color:#858d86}
+.singer-ai-intro{margin:8px 0 11px}
+.singer-ai-panel>.button{width:100%}
+.singer-ai-status{margin-top:9px;min-height:14px}
+.singer-ai-response{margin-top:11px;padding:13px;background:#fff;border:1px solid #e8ede7;border-radius:7px;color:#59645c;font-size:10px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:420px){.singer-ai-metrics{grid-template-columns:1fr}.singer-ai-metrics>div{display:flex;justify-content:space-between;gap:10px}.singer-ai-metrics b{margin:0;text-align:right}}
