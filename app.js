@@ -170,7 +170,93 @@
   function align(a,b){const A=prepare(a),B=prepare(b),n=A.length,m=B.length;if(!n||!m)throw Error('There was not enough audio in the selected section.');const width=m+1,dp=new Float32Array((n+1)*width);dp.fill(Infinity);dp[0]=0;for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){const x=A[i-1].m,y=B[j-1].m;let cost;if(x===null&&y===null)cost=.12;else if(x===null||y===null)cost=2.2;else cost=Math.min(2.8,Math.abs(x-y));const ix=i*width+j;dp[ix]=cost+Math.min(dp[ix-width-1],dp[ix-width],dp[ix-1])}let i=n,j=m,path=[];while(i>0&&j>0){path.push([i-1,j-1]);const diag=dp[(i-1)*width+j-1],up=dp[(i-1)*width+j],left=dp[i*width+j-1];if(diag<=up&&diag<=left){i--;j--}else if(up<left)i--;else j--}path.reverse();return {A,B,path}}
   function scoreAlignment(data){const matches=data.path.map(([i,j])=>[data.A[i],data.B[j]]).filter(([x,y])=>x.m!==null&&y.m!==null);if(matches.length<5)throw Error('Too little clear, voiced audio to compare. Try a longer, unaccompanied phrase.');const gaps=matches.map(([x,y])=>Math.abs(x.m-y.m)),med=[...gaps].sort((a,b)=>a-b)[Math.floor(gaps.length/2)],score=Math.max(0,Math.min(100,Math.round(100*Math.exp(-med/3.4))));const timing=Math.abs(data.A.length-data.B.length)/Math.max(data.A.length,data.B.length)*100;const missing=Math.round((1-matches.length/data.path.length)*100);return {score,med,timing,missing,matches,gaps}}
   function drawChart(data,sectionDuration){const canvas=$('#contour-chart'),dpr=devicePixelRatio||1,rect=canvas.getBoundingClientRect();canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;const c=canvas.getContext('2d');c.scale(dpr,dpr);const w=rect.width,h=rect.height,pad={l:12,r:8,t:12,b:11};const values=[...data.A,...data.B].map(x=>x.m).filter(x=>x!==null);let min=values.length?Math.min(...values)-2:45,max=values.length?Math.max(...values)+2:85;if(max-min<8){const mid=(max+min)/2;min=mid-4;max=mid+4}c.strokeStyle=themeColor('--chart-grid','#552b3c');c.lineWidth=1;for(let k=0;k<4;k++){const y=pad.t+(h-pad.t-pad.b)*k/3;c.beginPath();c.moveTo(pad.l,y);c.lineTo(w-pad.r,y);c.stroke()}function line(series,color){c.strokeStyle=color;c.lineWidth=1.8;c.lineJoin='round';c.lineCap='round';let active=false;c.beginPath();for(const q of series){if(q.m===null){active=false;continue}const x=pad.l+(w-pad.l-pad.r)*Math.max(0,Math.min(1,q.t/sectionDuration)),y=pad.t+(h-pad.t-pad.b)*(max-q.m)/(max-min);if(active)c.lineTo(x,y);else{c.moveTo(x,y);active=true}}c.stroke()}line(data.A,themeColor('--chart-ref','#ff91b7'));line(data.B,themeColor('--chart-user','#ff5f91'))}
-  $('#analyze-btn').addEventListener('click',async()=>{const err=$('#studio-error');err.textContent='';const btn=$('#analyze-btn');btn.disabled=true;btn.textContent='Analyzing pitch contours…';try{let start=Math.max(0,Number($('#start-time').value)||0),end=Number($('#end-time').value)||state.reference.duration;if(start>=state.reference.duration||end<=start)throw Error('Choose a section that falls within the reference audio.');end=Math.min(end,state.reference.duration);const sectionLength=end-start,takeEnd=Math.min(sectionLength,state.take.duration);const ref=analyzeBuffer(state.reference.buffer,start,end),take=analyzeBuffer(state.take.buffer,0,takeEnd);const aligned=align(ref,take),result=scoreAlignment(aligned),duration=Math.abs(sectionLength-takeEnd);state.currentAnalysis=result;state.currentAligned=aligned;$('#empty-results').hidden=true;$('#analysis-results').hidden=false;$('#result-title').textContent='A clearer picture of your take';$('#score-number').textContent=result.score;$('#score-note').textContent=result.score>=85?'Strong pitch alignment':result.score>=65?'Good foundation to build on':'A useful place to slow down';$('#pitch-gap').textContent=`${result.med.toFixed(1)} semitones`;$('#duration-gap').textContent=duration<.15?'Similar length':`${duration.toFixed(1)}s section gap`;$('#coverage').textContent=`${100-result.missing}% aligned voiced`;$('#chart-end').textContent=fmt(sectionLength);drawChart(aligned,sectionLength);renderFeedback(aligned,result,sectionLength,start);const item={date:new Date().toISOString(),score:result.score,kind:'Studio comparison',note:`${result.med.toFixed(1)} semitone median gap`};history.unshift(item);history=history.slice(0,30);localStorage.setItem('vs-history',JSON.stringify(history));recordQualifyingPractice('Studio comparison');renderProgress()}catch(e){err.textContent=e.message||'Analysis could not be completed.';console.error(e)}finally{btn.innerHTML='Analyze both performances <span>→</span>';setReady()}});
+
+  function medianNumber(values){if(!values.length)return 0;const sorted=[...values].sort((a,b)=>a-b);return sorted[Math.floor(sorted.length/2)]}
+  function summarizeTake(data,sectionDuration,takeDuration){
+    const voiced=data.B.filter(point=>Number.isFinite(point.m));
+    const low=voiced.length?Math.min(...voiced.map(point=>point.m)):null;
+    const high=voiced.length?Math.max(...voiced.map(point=>point.m)):null;
+    const steadiness=[];
+    for(let i=1;i<data.B.length-1;i++){
+      const p=data.B[i-1],q=data.B[i],r=data.B[i+1];
+      const span=r.t-p.t;
+      if(!Number.isFinite(p.m)||!Number.isFinite(q.m)||!Number.isFinite(r.m)||span<.055||span>.24)continue;
+      const expected=p.m+(r.m-p.m)*((q.t-p.t)/span);
+      steadiness.push(Math.abs(q.m-expected)*100);
+    }
+    const timingOffsets=data.path.map(([i,j])=>{
+      const a=data.A[i],b=data.B[j];
+      return a&&b?Math.abs((a.t/Math.max(.1,sectionDuration))-(b.t/Math.max(.1,takeDuration)))*100:null;
+    }).filter(Number.isFinite);
+    return {
+      range:low===null?'Not enough voiced notes':noteName(low)+'–'+noteName(high),
+      rangeSemitones:low===null?null:Math.round(high-low),
+      steadinessCents:steadiness.length?Math.round(medianNumber(steadiness)):null,
+      timingPercent:timingOffsets.length?Math.round(medianNumber(timingOffsets)):null,
+      voicedFrames:voiced.length
+    };
+  }
+  const SINGER_AI_ENDPOINT='https://seok-woo-ai.akksh-subbu.workers.dev/chat';
+  async function requestSingerAiFeedback(){
+    const button=$('#singer-ai-btn'),status=$('#singer-ai-status'),responseBox=$('#singer-ai-response');
+    if(!state.currentAnalysis||!state.currentAligned||!state.currentCoachMetrics)return;
+    const r=state.currentAnalysis,m=state.currentCoachMetrics;
+    button.disabled=true;button.textContent='Singer AI is reviewing…';status.textContent='Preparing your coaching notes…';responseBox.hidden=true;responseBox.textContent='';
+    const summary=[
+      'The user uploaded a reference song and their own vocal take. Give practical, kind, specific coaching based ONLY on these measured results.',
+      'Reference-vs-take median pitch gap: '+r.med.toFixed(2)+' semitones. Pitch-match score: '+r.score+'/100 (experimental, not a grade).',
+      'Aligned voiced coverage: '+(100-r.missing)+'%.',
+      'Reference/take duration difference: '+(Math.abs(state.currentSectionDuration-state.currentTakeDuration)).toFixed(2)+' seconds.',
+      'User take estimated note range: '+m.range+(m.rangeSemitones===null?'':' ('+m.rangeSemitones+' semitones)')+'.',
+      'Local pitch-contour steadiness estimate: '+(m.steadinessCents===null?'not enough data':m.steadinessCents+' cents median local contour deviation')+'.',
+      'Phrase timing offset estimate: '+(m.timingPercent===null?'not enough data':m.timingPercent+'% of section duration')+'.',
+      'Give: (1) a short plain-language interpretation, (2) two or three priority areas with approximate section timestamps if available, (3) one gentle, specific practice drill, and (4) one positive observation grounded in the data.',
+      'Do not infer vocal tone, timbre, breath support, vocal health, emotion, or register from these measurements. Do not claim to have heard the audio. Explain that accompaniment, harmony, and pitch-tracker errors can affect results. Keep all exercises comfortable; never encourage forcing high or low notes.'
+    ].join('\n');
+    try{
+      const res=await fetch(SINGER_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'coach',messages:[{role:'user',content:summary}]})});
+      const data=await res.json();
+      if(!res.ok||!data.reply)throw new Error(data.error||'Singer AI is unavailable right now.');
+      responseBox.textContent=data.reply;responseBox.hidden=false;status.textContent='Coaching ready · based on your comparison measurements.';
+    }catch(error){
+      status.textContent='Could not reach Singer AI: '+(error.message||'Please try again later.');
+    }finally{button.disabled=false;button.textContent='Get Singer AI coaching ✧'}
+  }
+  $('#singer-ai-btn').addEventListener('click',requestSingerAiFeedback);
+  $('#analyze-btn').addEventListener('click',async()=>{
+    const err=$('#studio-error');err.textContent='';
+    const btn=$('#analyze-btn');btn.disabled=true;btn.textContent='Analyzing both performances…';
+    try{
+      let start=Math.max(0,Number($('#start-time').value)||0),end=Number($('#end-time').value)||state.reference.duration;
+      if(start>=state.reference.duration||end<=start)throw Error('Choose a section that falls within the reference audio.');
+      end=Math.min(end,state.reference.duration);
+      const sectionLength=end-start,takeEnd=Math.min(sectionLength,state.take.duration);
+      const ref=analyzeBuffer(state.reference.buffer,start,end),take=analyzeBuffer(state.take.buffer,0,takeEnd);
+      const aligned=align(ref,take),result=scoreAlignment(aligned),duration=Math.abs(sectionLength-takeEnd);
+      const coachMetrics=summarizeTake(aligned,sectionLength,takeEnd);
+      state.currentAnalysis=result;state.currentAligned=aligned;state.currentCoachMetrics=coachMetrics;
+      state.currentSectionDuration=sectionLength;state.currentTakeDuration=takeEnd;
+      $('#empty-results').hidden=true;$('#analysis-results').hidden=false;
+      $('#result-title').textContent='A clearer picture of your take';
+      $('#score-number').textContent=result.score;
+      $('#score-note').textContent=result.score>=85?'Strong pitch alignment':result.score>=65?'Good foundation to build on':'A useful place to slow down';
+      $('#pitch-gap').textContent=result.med.toFixed(1)+' semitones';
+      $('#duration-gap').textContent=duration<.15?'Similar length':duration.toFixed(1)+'s section gap';
+      $('#coverage').textContent=(100-result.missing)+'% aligned voiced';
+      $('#chart-end').textContent=fmt(sectionLength);drawChart(aligned,sectionLength);
+      renderFeedback(aligned,result,sectionLength,start);
+      $('#coach-range').textContent=coachMetrics.range;
+      $('#coach-stability').textContent=coachMetrics.steadinessCents===null?'Not enough data':coachMetrics.steadinessCents+'¢ variation';
+      $('#coach-timing').textContent=coachMetrics.timingPercent===null?'Not enough data':coachMetrics.timingPercent+'% offset';
+      $('#singer-ai-status').textContent='Comparison ready. Ask Singer AI to turn these measurements into a practice plan.';
+      $('#singer-ai-response').hidden=true;$('#singer-ai-response').textContent='';
+      $('#singer-ai-btn').disabled=false;
+      const item={date:new Date().toISOString(),score:result.score,kind:'Studio comparison',note:result.med.toFixed(1)+' semitone median gap'};
+      history.unshift(item);history=history.slice(0,30);localStorage.setItem('vs-history',JSON.stringify(history));
+      recordQualifyingPractice('Studio comparison');renderProgress();
+    }catch(e){err.textContent=e.message||'Analysis could not be completed.';console.error(e)}
+    finally{btn.innerHTML='Analyze both performances <span>→</span>';setReady()}
+  });
   function renderFeedback(data,res,duration,offset=0){const area=$('#feedback-list');area.innerHTML='';const bins=Array.from({length:Math.min(4,Math.max(1,Math.ceil(duration/8)))},(_,ix)=>({sum:0,n:0,ix}));for(let k=0;k<data.matches.length;k++){const [a]=data.matches[k],ix=Math.min(bins.length-1,Math.floor(a.t/duration*bins.length));bins[ix].sum+=data.gaps[k];bins[ix].n++}bins.sort((a,b)=>(b.n?b.sum/b.n:0)-(a.n?a.sum/a.n:0));const moments=bins.filter(x=>x.n).slice(0,3);if(!moments.length){area.textContent='Try a longer phrase with a clear melody and little background accompaniment.';return}moments.forEach((x,i)=>{const avg=x.sum/x.n,time=offset+duration*(x.ix+.5)/bins.length;const words=avg<1?'very close in pitch':avg<3?'a little pitch drift':'a wider pitch difference';const div=document.createElement('div');div.className='feedback-item';div.innerHTML=`<span class="feedback-time">${fmt(time)}</span><b>${i===0?'Start here: ':'Next: '}</b>${words}. Replay this short phrase, listen for the direction of the melody, and try it once more at an easy volume.`;area.appendChild(div)})}
   $('#play-ref').addEventListener('click',()=>toggleAudio($('#reference-audio'),$('#play-ref'),'▶ Reference','Ⅱ Reference'));$('#play-take').addEventListener('click',()=>toggleAudio($('#take-audio'),$('#play-take'),'▶ Your take','Ⅱ Your take'));function toggleAudio(el,btn,play,pause){if(el.paused){$$('audio').forEach(a=>{if(a!==el)a.pause()});el.play().then(()=>btn.textContent=pause).catch(()=>{});el.onended=()=>btn.textContent=play}else{el.pause();btn.textContent=play}}$('#try-again').addEventListener('click',()=>{$('#record-btn').scrollIntoView({behavior:'smooth',block:'center'});$('#record-btn').focus()});
   window.addEventListener('resize',()=>{if(state.currentAnalysis&&state.currentAligned&&state.reference){const start=Math.max(0,Number($('#start-time').value)||0),end=Math.min(Number($('#end-time').value)||state.reference.duration,state.reference.duration);drawChart(state.currentAligned,end-start)}});
