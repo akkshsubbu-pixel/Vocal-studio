@@ -186,9 +186,16 @@
       await video.play();
       feedback.textContent='Camera connected. Loading body tracking…';
       const ok=await loadTracker();
-      if(!ok){stopCamera('Camera connected, but the pose-tracking model did not load. Check your internet connection and try again.');return;}
-      trackingActive=true;sizeCanvas();stage.classList.add('is-active');stop.disabled=false;
-      status.textContent='BODY TRACKING LIVE';status.classList.add('is-live');
+      sizeCanvas();stage.classList.add('is-active');stop.disabled=false;
+      status.textContent=ok?'BODY TRACKING LIVE':'CAMERA ON · TRACKER OFF';
+      status.classList.add('is-live');
+      if(!ok){
+        start.disabled=true;
+        setVerdict('Camera is on','The camera preview is working, but the body-tracking model could not load. Keep the camera on; check your connection and press Stop before trying again.','adjust');
+        feedback.textContent='Camera is staying on. Body tracking needs the MediaPipe model, which did not load. Check your internet connection, then stop and restart.';
+        return;
+      }
+      trackingActive=true;
       feedback.textContent='Live body tracking is on. Keep your full body in frame; movement lines follow your joints.';
       setVerdict('Finding your body','Step back until your full body is visible.');lastVideoTime=-1;lastDetectAt=0;raf=requestAnimationFrame(trackFrame);
     }catch(e){
