@@ -11,7 +11,10 @@
   // More responsive tracking: accept weaker landmark confidence while filtering near-invisible points.
   const DETECTION_CONFIDENCE=.15, PRESENCE_CONFIDENCE=.15, TRACKING_CONFIDENCE=.15, LANDMARK_VISIBILITY=.05;
   const verdict=document.getElementById('live-line-verdict'),detail=document.getElementById('live-line-detail');
-  let stream=null,landmarker=null,raf=0,lastVideoTime=-1,loading=false,mirrorOn=true,lastDetectAt=0,trackingActive=false,uploadedVideoUrl=null,referenceVideoUrl=null,referenceLandmarks=null,compareTimestamp=0;\n  const referenceVideo=document.getElementById('live-line-reference-video');\n  const referenceInput=document.getElementById('live-line-reference-upload');\n  const matchOutput=document.getElementById('live-line-match'),compareDetail=document.getElementById('live-line-compare-detail');
+  let stream=null,landmarker=null,raf=0,lastVideoTime=-1,loading=false,mirrorOn=true,lastDetectAt=0,trackingActive=false,uploadedVideoUrl=null,referenceVideoUrl=null,referenceLandmarks=null,compareTimestamp=0;
+  const referenceVideo=document.getElementById('live-line-reference-video');
+  const referenceInput=document.getElementById('live-line-reference-upload');
+  const matchOutput=document.getElementById('live-line-match'),compareDetail=document.getElementById('live-line-compare-detail');
   const connections=[[0,1],[1,2],[2,3],[3,7],[0,4],[4,5],[5,6],[6,8],[9,10],[11,12],[11,13],[13,15],[15,17],[15,19],[15,21],[17,19],[12,14],[14,16],[16,18],[16,20],[16,22],[18,20],[11,23],[12,24],[23,24],[23,25],[25,27],[27,29],[29,31],[27,31],[24,26],[26,28],[28,30],[30,32],[28,32]];
   function setVerdict(title,description,state='neutral',tier=''){verdict.textContent=title;detail.textContent=description;verdict.dataset.state=state;verdict.dataset.tier=tier||canvas.dataset.feedbackTier||'GOOD';feedback.dataset.tier=tier||canvas.dataset.feedbackTier||'GOOD';}
   function sizeCanvas(){const r=stage.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);}
@@ -29,7 +32,8 @@
     landmarks.forEach((lm,i)=>{const p=point(lm);if(!p.visible)return;ctx.beginPath();ctx.arc(p.x,p.y,i>=15&&i<=22?5:4,0,Math.PI*2);ctx.fillStyle=activeColour;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#ffffff';ctx.stroke();});
     const shown=landmarks.filter(p=>(p.visibility??1)>LANDMARK_VISIBILITY).length;
     feedback.textContent='Body detected · '+shown+' of 33 tracking points visible. Move naturally and watch the feedback-coloured lines follow.';
-    assess(landmarks);\n    updateReferenceMatch(landmarks);
+    assess(landmarks);
+    updateReferenceMatch(landmarks);
   }
   function updateReferenceMatch(current){
     if(!referenceVideoUrl||!referenceVideo||referenceVideo.readyState<2||referenceVideo.paused){
