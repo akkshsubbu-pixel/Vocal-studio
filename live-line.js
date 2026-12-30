@@ -16,6 +16,20 @@
   const referenceInput=document.getElementById('live-line-reference-upload');
   const matchOutput=document.getElementById('live-line-match'),compareDetail=document.getElementById('live-line-compare-detail');
   const connections=[[0,1],[1,2],[2,3],[3,7],[0,4],[4,5],[5,6],[6,8],[9,10],[11,12],[11,13],[13,15],[15,17],[15,19],[15,21],[17,19],[12,14],[14,16],[16,18],[16,20],[16,22],[18,20],[11,23],[12,24],[23,24],[23,25],[25,27],[27,29],[29,31],[27,31],[24,26],[26,28],[28,30],[30,32],[28,32]];
+  const studyLandmarks={
+    'lower-body':[23,24,25,26,27,28,29,30,31,32],
+    'upper-body':[11,12,13,14,15,16,17,18,19,20,21,22,23,24],
+    hand:[15,17,18,19,20,21,22],
+    leg:[23,24,25,26,27,28,29,30,31,32],
+    shoulder:[11,12,13,14],
+    hips:[23,24],
+    head:[0,1,2,3,4,5,6,7,8,9,10]
+  };
+  function getStudySelection(){
+    const chosen=[...document.querySelectorAll('input[name="live-line-study"]:checked')].map(input=>input.value);
+    if(!chosen.length)return null;
+    return new Set(chosen.flatMap(key=>studyLandmarks[key]||[]));
+  }
   function setVerdict(title,description,state='neutral',tier=''){verdict.textContent=title;detail.textContent=description;verdict.dataset.state=state;verdict.dataset.tier=tier||canvas.dataset.feedbackTier||'GOOD';feedback.dataset.tier=tier||canvas.dataset.feedbackTier||'GOOD';}
   function sizeCanvas(){const r=stage.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);}
   function drawPose(landmarks){
@@ -27,9 +41,10 @@
     const lineColours={BAD:'#B5123B',GOOD:'#0D9488',BETTER:'#EAB308',BEST:'#2563EB'};
     const activeColour=lineColours[canvas.dataset.feedbackTier||'GOOD'];
     ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle=activeColour;ctx.shadowColor=activeColour;ctx.shadowBlur=8;
-    connections.forEach(([a,b])=>{const p=point(landmarks[a]),q=point(landmarks[b]);if(!p.visible||!q.visible)return;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();});
+    const selected=getStudySelection();
+    connections.forEach(([a,b])=>{if(selected&&(!selected.has(a)||!selected.has(b)))return;const p=point(landmarks[a]),q=point(landmarks[b]);if(!p.visible||!q.visible)return;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();});
     ctx.shadowBlur=0;
-    landmarks.forEach((lm,i)=>{const p=point(lm);if(!p.visible)return;ctx.beginPath();ctx.arc(p.x,p.y,i>=15&&i<=22?5:4,0,Math.PI*2);ctx.fillStyle=activeColour;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#ffffff';ctx.stroke();});
+    landmarks.forEach((lm,i)=>{if(selected&&!selected.has(i))return;const p=point(lm);if(!p.visible)return;ctx.beginPath();ctx.arc(p.x,p.y,i>=15&&i<=22?5:4,0,Math.PI*2);ctx.fillStyle=activeColour;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#ffffff';ctx.stroke();});
     const shown=landmarks.filter(p=>(p.visibility??1)>LANDMARK_VISIBILITY).length;
     feedback.textContent='Body detected · '+shown+' of 33 tracking points visible. Move naturally and watch the feedback-coloured lines follow.';
     assess(landmarks);
