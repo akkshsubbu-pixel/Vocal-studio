@@ -13,7 +13,7 @@
   const verdict=document.getElementById('live-line-verdict'),detail=document.getElementById('live-line-detail');
   let stream=null,landmarker=null,raf=0,lastVideoTime=-1,loading=false,mirrorOn=true,lastDetectAt=0,trackingActive=false,uploadedVideoUrl=null,referenceVideoUrl=null,referenceLandmarks=null,compareTimestamp=0;\n  const referenceVideo=document.getElementById('live-line-reference-video');\n  const referenceInput=document.getElementById('live-line-reference-upload');\n  const matchOutput=document.getElementById('live-line-match'),compareDetail=document.getElementById('live-line-compare-detail');
   const connections=[[0,1],[1,2],[2,3],[3,7],[0,4],[4,5],[5,6],[6,8],[9,10],[11,12],[11,13],[13,15],[15,17],[15,19],[15,21],[17,19],[12,14],[14,16],[16,18],[16,20],[16,22],[18,20],[11,23],[12,24],[23,24],[23,25],[25,27],[27,29],[29,31],[27,31],[24,26],[26,28],[28,30],[30,32],[28,32]];
-  function setVerdict(title,description,state='neutral'){verdict.textContent=title;detail.textContent=description;verdict.dataset.state=state;}
+  function setVerdict(title,description,state='neutral',tier=''){verdict.textContent=title;detail.textContent=description;verdict.dataset.state=state;verdict.dataset.tier=tier||canvas.dataset.feedbackTier||'GOOD';feedback.dataset.tier=tier||canvas.dataset.feedbackTier||'GOOD';}
   function sizeCanvas(){const r=stage.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);}
   function drawPose(landmarks){
     const w=stage.clientWidth,h=stage.clientHeight;ctx.clearRect(0,0,w,h);
@@ -21,7 +21,7 @@
     const scale=Math.max(w/vw,h/vh),renderW=vw*scale,renderH=vh*scale;
     const cropX=(w-renderW)/2,cropY=(h-renderH)/2;
     const point=p=>({x:(mirrorOn?1-p.x:p.x)*renderW+cropX,y:p.y*renderH+cropY,visible:(p.visibility??1)>LANDMARK_VISIBILITY});
-    const lineColours={BAD:'#D7194F',GOOD:'#159E8C',BETTER:'#55DCC5',BEST:'#398BFF'};
+    const lineColours={BAD:'#B5123B',GOOD:'#0D9488',BETTER:'#EAB308',BEST:'#2563EB'};
     const activeColour=lineColours[canvas.dataset.feedbackTier||'GOOD'];
     ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle=activeColour;ctx.shadowColor=activeColour;ctx.shadowBlur=8;
     connections.forEach(([a,b])=>{const p=point(landmarks[a]),q=point(landmarks[b]);if(!p.visible||!q.visible)return;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();});
@@ -84,10 +84,10 @@
     };
     reportPlacement(tier,tips[tier]);
     if(mode.value==='center'){
-      setVerdict(tier==='BEST'?'Best placement':tier==='BETTER'?'Better placement':tier==='GOOD'?'Good placement':'Adjust your placement',tips[tier],tier==='BAD'?'adjust':'good');
+      setVerdict(tier==='BEST'?'Best placement':tier==='BETTER'?'Better placement':tier==='GOOD'?'Good placement':'Adjust your placement',tips[tier],tier==='BAD'?'adjust':'good',tier);
     }else if(mode.value==='arms'){
       const armsVisible=[13,14,15,16].every(i=>(l[i].visibility??1)>.18);
-      setVerdict(armsVisible?'Arms in view':'Bring arms into frame',armsVisible?tips[tier]:'Bring both elbows and wrists into the camera frame.',armsVisible?'good':'adjust');
+      setVerdict(armsVisible?({BEST:'Best placement',BETTER:'Better placement',GOOD:'Good placement',BAD:'Adjust your placement'}[tier]):'Bring arms into frame',armsVisible?tips[tier]:'Bring both elbows and wrists into the camera frame.',armsVisible?'good':'adjust',armsVisible?tier:'BAD');
     }else{
       setVerdict(tier==='BEST'?'Best placement':tier==='BETTER'?'Better placement':tier==='GOOD'?'Good placement':'Adjust your placement',tips[tier],tier==='BAD'?'adjust':'good');
     }
