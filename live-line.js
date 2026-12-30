@@ -21,12 +21,14 @@
     const scale=Math.max(w/vw,h/vh),renderW=vw*scale,renderH=vh*scale;
     const cropX=(w-renderW)/2,cropY=(h-renderH)/2;
     const point=p=>({x:(mirrorOn?1-p.x:p.x)*renderW+cropX,y:p.y*renderH+cropY,visible:(p.visibility??1)>LANDMARK_VISIBILITY});
-    ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#ff78a9';ctx.shadowColor='#ff78a9';ctx.shadowBlur=8;
+    const lineColours={BAD:'#D7194F',GOOD:'#159E8C',BETTER:'#55DCC5',BEST:'#398BFF'};
+    const activeColour=lineColours[canvas.dataset.feedbackTier||'GOOD'];
+    ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle=activeColour;ctx.shadowColor=activeColour;ctx.shadowBlur=8;
     connections.forEach(([a,b])=>{const p=point(landmarks[a]),q=point(landmarks[b]);if(!p.visible||!q.visible)return;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();});
     ctx.shadowBlur=0;
-    landmarks.forEach((lm,i)=>{const p=point(lm);if(!p.visible)return;ctx.beginPath();ctx.arc(p.x,p.y,i>=15&&i<=22?5:4,0,Math.PI*2);ctx.fillStyle=(i>=15&&i<=22)?'#ffe4ed':'#fff';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#b51e4e';ctx.stroke();});
+    landmarks.forEach((lm,i)=>{const p=point(lm);if(!p.visible)return;ctx.beginPath();ctx.arc(p.x,p.y,i>=15&&i<=22?5:4,0,Math.PI*2);ctx.fillStyle=activeColour;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#ffffff';ctx.stroke();});
     const shown=landmarks.filter(p=>(p.visibility??1)>LANDMARK_VISIBILITY).length;
-    feedback.textContent='Body detected · '+shown+' of 33 tracking points visible. Move naturally and watch the pink lines follow.';
+    feedback.textContent='Body detected · '+shown+' of 33 tracking points visible. Move naturally and watch the feedback-coloured lines follow.';
     assess(landmarks);\n    updateReferenceMatch(landmarks);
   }
   function updateReferenceMatch(current){
@@ -60,6 +62,7 @@
     const core=[11,12,23,24].every(i=>(l[i].visibility??1)>.18);
     const visibleCount=l.filter(p=>(p.visibility??1)>.12).length;
     if(!core){
+      canvas.dataset.feedbackTier='BAD';
       setVerdict('Finding your body','Keep your shoulders and hips visible, face the camera and improve the lighting.');
       reportPlacement('BAD','Move into the camera frame so your shoulders and hips can be seen.');
       return;
@@ -72,6 +75,7 @@
     const closeToAligned=centerOffset<.075&&shoulderTilt<.06&&hipTilt<.07;
     const mostlyAligned=centerOffset<.12&&shoulderTilt<.10&&hipTilt<.11;
     const tier=visibleCount<20||centerOffset>.20?'BAD':torsoAligned&&visibleCount>=29?'BEST':closeToAligned&&visibleCount>=25?'BETTER':mostlyAligned&&visibleCount>=21?'GOOD':'GOOD';
+    canvas.dataset.feedbackTier=tier;
     const tips={
       BAD:'Adjust your position: bring your body into the frame and gently line up your shoulders over your hips.',
       GOOD:'Good placement. Your main body points are visible; make a small centering adjustment.',
