@@ -19,3 +19,9 @@
 .live-line-compare>div{flex:0 0 auto;min-width:92px;text-align:center}.live-line-compare span{display:block;color:var(--h-muted);font:800 8px var(--sans);letter-spacing:.12em}.live-line-compare strong{display:block;margin-top:4px;color:#ff9fbe;font:700 25px var(--sans);font-variant-numeric:tabular-nums}.live-line-compare p{margin:0;color:var(--h-muted);font:11px/1.55 var(--sans)}
 .live-line-upload input{display:block;max-width:100%;margin-top:5px;color:var(--h-muted);font:10px var(--sans);letter-spacing:0}
 @media(max-width:600px){.live-line-compare{align-items:flex-start;flex-direction:column;gap:7px}.live-line-compare>div{text-align:left}}
+
+/* Body-line feedback tiers: the verdict, feedback copy, skeleton and joints share one grade colour. */
+.live-line-verdict strong[data-tier="GOOD"],.live-line-feedback[data-tier="GOOD"]{color:#0D9488}
+.live-line-verdict strong[data-tier="BAD"],.live-line-feedback[data-tier="BAD"]{color:#B5123B}
+.live-line-verdict strong[data-tier="BETTER"],.live-line-feedback[data-tier="BETTER"]{color:#EAB308}
+.live-line-verdict strong[data-tier="BEST"],.live-line-feedback[data-tier="BEST"]{color:#2563EB}
