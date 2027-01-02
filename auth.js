@@ -9,6 +9,13 @@ function say(message,error=false){status.textContent=message;status.dataset.erro
 function open(){panel.hidden=false;document.body.classList.add('vs-auth-open');}
 function close(){panel.hidden=true;document.body.classList.remove('vs-auth-open');}
 function setMode(next){mode=next; $('vs-auth-title').textContent=({login:'Welcome back',signup:'Create your account',magic:'Sign in with a magic link',reset:'Reset your password'})[mode];$('vs-auth-submit').textContent=({login:'Sign in',signup:'Create account',magic:'Send magic link',reset:'Send reset email'})[mode];$('vs-auth-password-wrap').hidden=mode==='magic';$('vs-auth-confirm-wrap').hidden=mode!=='signup';$('vs-auth-links').hidden=mode==='reset';$('vs-auth-password').required=mode==='login'||mode==='signup';$('vs-auth-confirm').required=mode==='signup';say('');}
+$('vs-auth-google').addEventListener('click',async()=>{
+ $('vs-auth-google').disabled=true;say('Connecting to Google…');
+ try{
+  const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  if(error)throw error;
+ }catch(err){say(err.message||'Google sign-in could not start.',true);$('vs-auth-google').disabled=false;}
+});
 $('vs-auth-open').addEventListener('click',open);
 $('vs-auth-close').addEventListener('click',close);
 $('vs-auth-guest').addEventListener('click',close);
